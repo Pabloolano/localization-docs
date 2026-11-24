@@ -42,9 +42,9 @@ Pestaña **Prorrateo**: matriz producto × costo. **Excel** baja esa misma grill
 
 Si la OC ya tiene carpeta, o el proveedor es de otro país, junto al incoterm se listan los costos mínimos que la carpeta va a pedir. Una compra local con incoterm no muestra ese texto. Es una guía: un costo de más se carga igual.
 
-El pedido es un **concepto** (Flete, Seguro, Gastos locales, Despachante, Impuestos), no un producto fijo. En el producto de costo en destino, el campo **Concepto de la guía COMEX** dice cuál cubre. Una factura con otro producto del mismo concepto alcanza: la columna de fábrica deja de decir **Falta factura**. **Flete y seguro** cubre los dos. El IVA u otro impuesto de la factura no cubre el concepto Impuestos: hace falta una línea de producto.
+El pedido es un **concepto** (Flete, Seguro, Gastos locales, Despachante, Impuestos), no un producto. La guía no agrega columnas a la carpeta: el aviso **Falta la factura de…** lista los conceptos sin factura, y ahí cuenta también una factura en borrador. **Validar LC** y **Aplicar ajuste** exigen la factura confirmada. En el producto de costo en destino, el campo **Concepto de la guía COMEX** dice cuál cubre. Cualquier factura de proveedor de la carpeta con un producto de ese concepto alcanza, y varios productos pueden tener el mismo concepto. **Flete y seguro** cubre los dos. El IVA, los anticipos y cualquier línea sin concepto no cubren la guía.
 
-**Despachante** e **Impuestos** no capitalizan al stock. El resto de la guía sí. Se cambia en el producto, campo **Capitaliza al costo (COMEX)**.
+Lo que capitaliza al stock lo decide solo el producto, campo **Capitaliza al costo (COMEX)**, nunca el concepto. Por NIC 2 capitalizan el flete, el seguro, los gastos locales, el honorario del despachante y los tributos de importación no recuperables (recargo, IMADUNI, tasa consular). No capitalizan el IVA, los anticipos ni el almacenaje.
 
 En una factura CIF, CIP o CFR vinculada a la carpeta, Odoo indica cómo cargar el flete y el seguro cuando la factura del proveedor los muestra (en una línea o en dos). Si no aparecen, no se agregan.
 
@@ -54,7 +54,7 @@ En la lista, la columna **Guía** dice qué falta para poder cerrar: facturas de
 
 La guía y los documentos se ajustan en `COMEX → Configuración`.
 
-El módulo no crea productos. La guía de costos (`COMEX → Configuración → Guía de costos por incoterm`) se arma eligiendo productos que ya existen. `Comex → Configuración → Configuración de tarjetas` cambia el título que se ve en el tablero. `Comex → Configuración → Productos por tarjeta` asigna productos de la categoría marcada en Inventario → Configuración → COMEX. Fletes, Otros gastos y Recargos piden un producto de costo en destino. IVA y los anticipos salen de la factura del despachante y no capitalizan. **Cargar desde la guía** toma, de esa categoría, los productos que ya tienen concepto (flete, gastos locales, honorario, impuestos). Carga solo la compañía activa.
+El módulo no crea productos. La guía de costos (`COMEX → Configuración → Guía de costos por incoterm`) se arma con incoterm y concepto, sin producto. `Comex → Configuración → Configuración de tarjetas` cambia el título que se ve en el tablero. `Comex → Configuración → Productos por tarjeta` asigna productos de la categoría marcada en Inventario → Configuración → COMEX. Fletes, Otros gastos y Recargos piden un producto de costo en destino. IVA y los anticipos salen de la factura del despachante y no capitalizan. **Cargar desde la guía** toma, de esa categoría, los productos que ya tienen concepto (flete, gastos locales, honorario, impuestos). Carga solo la compañía activa.
 
 Los productos de gasto LC tienen que facturarse **sobre cantidades pedidas**, no al recibir. Si no, la línea entra en 0 y la grilla muestra Facturado 0. Odoo avisa al postear o vincular esa factura.
 
