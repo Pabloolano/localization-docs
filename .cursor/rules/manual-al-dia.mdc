@@ -14,5 +14,5 @@ wizard o captura que el usuario ve.
 - Tapar compañía, RUT/RUC, chatter, certificados, timbrados, menús de cliente.
 - No documentar Cavas, liquidación Handy de un cliente, gov_reference (verde) ni onboarding.
 - La pasarela del checkout sí: `docs/uruguay/pagos-web.md`.
-- COMEX y el cotizador sí: `docs/comex/`.
+- COMEX carpetas sí: `docs/comex/`. El cotizador no.
 - No pushear salvo que el usuario lo pida.

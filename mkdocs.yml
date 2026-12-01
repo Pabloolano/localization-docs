@@ -86,6 +86,5 @@ nav:
   - COMEX:
       - comex/index.md
       - Carpetas: comex/carpetas.md
-      - Cotizador: comex/cotizador.md
   - Despachante:
       - despachante/carpeta.md

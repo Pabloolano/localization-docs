@@ -32,7 +32,7 @@ Guías de **configuración** y **uso** de las localizaciones fiscales Uruguay y 
 
     ---
 
-    Carpetas de importación/exportación y cotizador.
+    Carpetas de importación y exportación.
 
     [Abrir COMEX](comex/index.md)
 
