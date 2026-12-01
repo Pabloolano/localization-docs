@@ -16,7 +16,7 @@ La localización no reemplaza el plan de cuentas nativo de Odoo: lo **usa**. Cad
 
 3. Revisar cuentas de clientes, proveedores, IVA débito/crédito, redondeo y diferencia de cambio.
 
-Los reportes DGI leen **líneas de impuesto** y cuentas de IVA/IRPF, no “el diario mágico”. Un M2M de “diarios para reportes”, si existe, es **filtro opcional**: vacío = todos.
+Los reportes DGI leen **líneas de impuesto** y cuentas de IVA/IRPF. El filtro de diarios en Ajustes es **opcional**: vacío = todos.
 
 ---
 
@@ -30,7 +30,7 @@ Los reportes DGI leen **líneas de impuesto** y cuentas de IVA/IRPF, no “el di
 |------|----------------|
 | Ventas | Emite CFE. Debe tener tipo de documento DGI y punto de emisión. |
 | Compras | Facturas proveedor / CFE recibidos. Diario específico para recibidos si la compañía lo define. |
-| Banco / caja | Pagos nativos. No mezclar con diarios de un cliente (p. ej. cobranzas bancarias propias). Los métodos de [cheques](cheques.md) se habilitan acá (banco para propios, efectivo de cartera para terceros). |
+| Banco / caja | Pagos nativos. Los métodos de [cheques](cheques.md) se habilitan acá (banco para propios, efectivo de cartera para terceros). |
 | Varios | Ajustes, diferencia de cambio, asientos de impuesto a mano. |
 
 Checklist por diario de **ventas**:
@@ -57,7 +57,7 @@ En la compañía podés setear el **diario para comprobantes recibidos** (compra
 5. **Tipo IVA compras DJ 1376** (Directo / Indirecto) en cada impuesto de **compra**, y el mismo tax en el **producto**. Ver [abajo](#tipo-iva-compras).
 
 !!! tip
-    En la factura, el impuesto de la línea es el que viaja al CFE y el que después sale en reportes DGI. Si el tax está mal mapeado, el XML y el 2181/1146 van a mentir.
+    En la factura, el impuesto de la línea es el que viaja al CFE y el que después sale en reportes DGI. Si el impuesto no está bien configurado, el XML y los formularios 2181/1146 salen incompletos.
 
 ---
 
@@ -77,11 +77,11 @@ Norma: [Art. 14 Título 10 TO 2023](https://www.impo.com.uy/bases/todgi2023/101-
 **Cómo cargarlo**
 
 1. Creá (o usá) dos impuestos de compra por alícuota, p. ej. *IVA Compras 22 %* = Directo y *IVA compras indirecto 22 %* = Indirecto. Lo mismo a tasa mínima.
-2. En cada **producto** de compra, impuestos de proveedor = el que corresponda. El motor lee el tax de la factura, no el nombre del producto.
-3. En cuentas de gasto usadas con tax **Directo**, cargá **Categoría DJ 1376 (compras directas)** (`gravada` por defecto). Ahí se decide si ese IVA es 100 % crédito o queda fuera del deducible. Si una misma factura junta cuentas de categorías distintas bajo ese tax, el 1376 **no calcula**: el Art. 14 no reparte un IVA directo. Separá las líneas.
-4. La cuenta de **IVA importación** se tipa en Ajustes (compañía), no en el tax.
+2. En cada **producto** de compra, impuestos de proveedor = el que corresponda. Odoo lee el impuesto de la factura, no el nombre del producto.
+3. En cuentas de gasto usadas con impuesto **Directo**, cargá **Categoría DJ 1376 (compras directas)** (por defecto *gravada*). Ahí se decide si ese IVA es 100 % crédito o queda fuera del deducible. Si una misma factura junta cuentas de categorías distintas bajo ese impuesto, el 1376 **no calcula**: el Art. 14 no reparte un IVA directo. Separá las líneas.
+4. La cuenta de **IVA importación** se tipa en Ajustes (compañía), no en el impuesto.
 
-Si un gasto común (telefonía, GAV) lleva tax **Directo**, el 1376 lo toma como exclusivo y **no** lo prorratea: el IVA perdido del mes queda corto y el crédito IVA queda inflado. Corregí el tax del producto y volvé a calcular.
+Si un gasto común (telefonía, GAV) lleva impuesto **Directo**, el 1376 lo toma como exclusivo y **no** lo prorratea: el IVA perdido del mes queda corto y el crédito IVA queda inflado. Corregí el impuesto del producto y volvé a calcular.
 
 **IVA perdido** (gasto al calcular el 1376) = tajada de IVA **indirecto** del mes asignada a ventas no gravadas / IVA en suspenso / impuesto percibido. No incluye directo, importación ni exportación. El asiento a la cuenta de IVA perdido **no** se postea al calcular: sale en borrador con **Generar boleto y asientos**, después de que un humano aprueba la DJ.
 

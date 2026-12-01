@@ -1,20 +1,20 @@
 # Cuentas, diarios e impuestos — Paraguay
 
-Instalá el chart **genérico** de la localización (`l10n_py`). No copies el plan de otra base ni de otra compañía de la misma base.
+Instalá el plan de cuentas **genérico** de la localización Paraguay. No copies el plan de otra base ni de otra compañía de la misma base.
 
 ---
 
 ## Plan de cuentas
 
 1. Compañía activa, país fiscal Paraguay.
-2. Instalar `l10n_py` (chart `py_generico`).
+2. Instalar el plan de cuentas genérico de Paraguay.
 3. `Contabilidad → Configuración → Plan de cuentas`.
 
     ![Plan de cuentas Paraguay (códigos DNIT / Form 500)](img/odoo-plan-cuentas.jpg)
 
 4. Revisar clientes, proveedores, IVA, bancos, IRE / diferencia de cambio.
 
-Códigos DNIT en cuentas (`l10n_py_dnit_code`) alimentan el EEFF RG 49/14 y el
+Los códigos DNIT de cada cuenta alimentan el EEFF RG 49/14 y el
 Form. 500. Si están vacíos, esos reportes no calculan.
 
 RG90 / Form 120 / Form 500 / EEFF / Libro IVA son documentos por compañía: no mezclan saldos entre empresas.
@@ -86,7 +86,7 @@ Uso receptor: [Retención IVA recibida](compras.md#retencion-iva-recibida) (bot�
 
 ## Tipo de cambio DNIT
 
-Módulo `l10n_py_currency_rate`: ver [Tipo de cambio](tipo-cambio.md). No compartir TC “a mano” entre empresas.
+Ver [Tipo de cambio](tipo-cambio.md). No compartir el tipo de cambio a mano entre empresas.
 
 ---
 

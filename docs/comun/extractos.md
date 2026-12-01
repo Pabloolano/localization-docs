@@ -1,7 +1,5 @@
 # Extracto Itaú
 
-Módulo `account_bank_statement_import_itau` (localization-common).
-
 Importa el **.xls** de Itaú Uruguay **tal como lo baja el banco**, sin recortar la cabecera a mano.
 
 ---
@@ -13,5 +11,3 @@ Importa el **.xls** de Itaú Uruguay **tal como lo baja el banco**, sin recortar
 3. En **Concepto** queda el texto del banco más la **Referencia** (es lo que identifica el movimiento al conciliar).
 
 Si el archivo no trae las columnas Fecha / Concepto / Débito / Crédito / Saldo, se importa como un CSV común.
-
-No publica número de cuenta ni datos del extracto en este manual.

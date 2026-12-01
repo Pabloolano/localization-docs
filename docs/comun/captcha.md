@@ -1,6 +1,6 @@
 # Captcha de alta
 
-Módulo `login_signup_captcha`. reCAPTCHA v3 (invisible) en **`/web/signup`**, por compañía. El login nativo **no** pide token.
+reCAPTCHA v3 (invisible) en el alta del sitio (`/web/signup`), por compañía. El inicio de sesión **no** pide captcha.
 
 1. Registrá el dominio en [Google reCAPTCHA v3](https://www.google.com/recaptcha/admin) y obtené site key + secret.
 2. `Ajustes → Empresas` → la compañía → pestaña **Captcha Settings**.
@@ -10,6 +10,4 @@ Módulo `login_signup_captcha`. reCAPTCHA v3 (invisible) en **`/web/signup`**, p
 
 ![Pestaña Captcha en la empresa](img/odoo-captcha.jpg)
 
-Site key y secret **no se publican**. Toggle on sin las dos claves: el alta falla.
-
-No afecta el backend `/odoo` si el usuario ya está autenticado.
+Sin las dos claves, el alta falla. No afecta a quien ya está autenticado.

@@ -1,6 +1,6 @@
 # Uso — Uruguay
 
-Operación diaria con CFE ya configurado en **Testing** (o Producción, si esa compañía ya está en go-live).
+Operación diaria con CFE ya configurado en **Testing** o en **Producción**.
 
 !!! tip "Un solo camino"
     **Imprimir** y **Enviar** son los botones nativos de Odoo. No hay un segundo botón “PDF CFE”. Cuando el comprobante está emitido, el PDF default **es** el CFE.
@@ -16,11 +16,11 @@ Operación diaria con CFE ya configurado en **Testing** (o Producción, si esa c
 3. Partner: RUT si es e-Factura; consumidor final si es e-Ticket (según reglas DGI).
 4. Líneas, impuestos, plazo de pago.
 5. **Confirmar.** Odoo arma el CFE y lo manda al conector (Testing o Producción según la compañía).
-6. Esperá el estado (aceptado / observado / rechazado). **Pendiente de Aceptación Comprobante** es espera de DGI, no un rechazo: no reenvíes. El detalle queda en el chatter y en los campos CFE del move.
+6. Esperá el estado (aceptado / observado / rechazado). **Pendiente de Aceptación Comprobante** es espera de DGI, no un rechazo: no reenvíes. El detalle queda en el historial del comprobante y en la pestaña de factura electrónica.
 
     ![Factura: Imprimir, Enviar y estado CFE](img/odoo-factura-form.jpg)
 
-En la pestaña **Factura Electrónica** del mismo comprobante: serie, número, tipo CFE, sucursal y punto. CAE y firma no se publican.
+En la pestaña **Factura Electrónica** del mismo comprobante: serie, número, tipo CFE, sucursal y punto.
 
     ![Pestaña Factura Electrónica: serie, número y tipo](img/odoo-factura-cfe.jpg)
 
@@ -91,7 +91,7 @@ En el tipo de operación (`Inventario → Configuración → Tipos de operación
 2. Revisá tipo 181, sucursal y punto.
 3. **Emitir Comprobante.** Esperá estado DGI. Pestaña Factura Electrónica + PDF.
 4. **Imprimir** usa la representación del remito (sin importes de venta).
-5. **Anular e-Remito** (indicador DGI 8). No alcanza un `cancel` de stock.
+5. **Anular e-Remito** (indicador DGI 8). Cancelar el albarán no alcanza.
 
 ![Transferencia validada: Anular e-Remito](img/odoo-remito.jpg)
 
@@ -107,7 +107,7 @@ Menú: `Contabilidad → Proveedores → Pagos electrónicos`.
 2. En **Aprobar** se ve el total y, factura por factura, el importe del comprobante. La suma de esa columna es el monto del pago.
 3. Si ya hay un pago confirmado del mismo importe imputado a esas facturas, **Aprobar** lo trae elegido en **Pago ya registrado**. El saldo en cero de esas facturas no es un error. **Conciliar con pago existente** solo vincula el CFE; no vuelve a avisar a Proinfo.
 4. Si no existe, **Crear pago interno** abre el registro de pago nativo (diario, método e imputación por factura con los mismos importes). Al confirmar queda publicado, imputado y vinculado al CFE. El comprobante del medio queda solo en el pago.
-5. **Factura** abre las facturas de proveedor y **Pago** abre el pago. Debajo del nombre del pago figura **Pago electrónico Nº** con serie, tipo y número. El PDF del recibo queda como **adjunto principal en el chatter** de la línea (y se copia al pago interno). La pestaña **XML** muestra el XML. Ya no hay pestaña PDF.
+5. **Factura** abre las facturas de proveedor y **Pago** abre el pago. Debajo del nombre del pago figura **Pago electrónico Nº** con serie, tipo y número. El PDF del recibo queda como **adjunto principal** de la línea (y se copia al pago). La pestaña **XML** muestra el XML.
 
 Si falta el PDF, el comprobante del medio, una factura citada, o el monto no coincide con el saldo, no se registra un pago nuevo.
 

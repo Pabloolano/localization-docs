@@ -1,12 +1,12 @@
 # Analítica
 
-Tres módulos. Contabilidad analítica de Odoo tiene que estar activa (`Ajustes → Contabilidad`).
+Contabilidad analítica de Odoo tiene que estar activa (`Ajustes → Contabilidad`).
 
 ---
 
 ## Tablero
 
-Módulo `analytic_dashboard`. App propia: **Tablero Cuentas Analíticas**.
+App **Tablero Cuentas Analíticas**.
 
 1. `Tablero Cuentas Analíticas → Configuración`.
 2. **Punto de equilibrio:** cuenta analítica de gastos (GAV) de **esta** compañía.
@@ -15,13 +15,9 @@ Módulo `analytic_dashboard`. App propia: **Tablero Cuentas Analíticas**.
 
 ![Tablero de cuentas analíticas](img/odoo-tablero-analitico.jpg)
 
-Los nombres de cuentas analíticas de un cliente no se publican.
-
 ---
 
 ## Aviso al confirmar sin analítica
-
-Módulo `validate_distribution_analytic`.
 
 En Ajustes:
 
@@ -40,13 +36,13 @@ En el producto podés marcar **Usa cuenta analítica como predeterminado** (vent
 
 ![Ajustes → Contabilidad: Validar Analítica](img/odoo-validar-analitica.jpg)
 
-El módulo **no** obliga: pregunta. El aviso ofrece **Sí, continuar** o **Cancelar**.
+El aviso **no** obliga: pregunta. Ofrece **Sí, continuar** o **Cancelar**.
 
 ---
 
 ## Analítica por texto de línea
 
-Módulo `partner_line_analytic_match`. En el **proveedor**, pestaña *Ventas y Compras*:
+En el **proveedor**, pestaña *Ventas y Compras*:
 
 1. Grupo **Analítica por texto de línea**.
 2. Una fila por regla: **Texto en la línea** (p. ej. un número de servicio) + **Cuenta analítica**.

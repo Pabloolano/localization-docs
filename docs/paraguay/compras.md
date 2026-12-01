@@ -112,8 +112,8 @@ La carga automática desde el XML CRE de la bandeja **aún no está implementada
 
 Aunque esta página es de compras, el cliente de una **venta** también es receptor SIFEN. Checklist:
 
-- Tipo RUC y `vat` válido
-- Calle + **número de puerta** (`dNumCasRec`)
+- Tipo RUC e identificación fiscal válida
+- Calle + **número de puerta**
 - Distrito / ciudad DNIT
 
 Sin número de puerta, DNIT rechaza **1330**.

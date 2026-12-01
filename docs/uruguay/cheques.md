@@ -1,8 +1,8 @@
 # Cheques — Uruguay
 
-Módulo `l10n_uy_check`. Cheques **propios** y de **terceros**. Un cheque se
-da por pagado o cobrado **cuando el extracto bancario lo confirma**. El
-módulo no inventa el movimiento contra el banco.
+Cheques **propios** y de **terceros**. Un cheque se da por pagado o cobrado
+**cuando el extracto bancario lo confirma**. No se inventa el movimiento
+contra el banco.
 
 `Contabilidad → Cheques`.
 

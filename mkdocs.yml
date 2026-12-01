@@ -2,11 +2,7 @@ site_name: Localizaciones Odoo 19
 site_description: Manuales de las localizaciones Uruguay (CFE/DGI) y Paraguay (SIFEN/DNIT)
 site_author: Proyectasoft
 
-repo_name: localization-docs
-repo_url: https://github.com/Pabloolano/localization-docs
-edit_uri: edit/main/docs/
-
-copyright: Proyectasoft — localizaciones genéricas, sin datos de clientes
+copyright: Proyectasoft
 
 theme:
   name: material
@@ -34,7 +30,6 @@ theme:
     - navigation.indexes
     - search.highlight
     - search.suggest
-    - content.action.edit
     - toc.follow
 
 extra_css:

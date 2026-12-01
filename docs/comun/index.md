@@ -1,6 +1,6 @@
 # Herramientas comunes
 
-Módulos que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Paraguay u otra) si están instalados.
+Funciones que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Paraguay u otra) si están instaladas.
 
 <div class="grid cards" markdown>
 
@@ -48,4 +48,4 @@ Módulos que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Parag
 
 </div>
 
-COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md). Quedan fuera: Cavas, liquidación Handy de un cliente, gov_reference (verde) y onboarding (descartado).
+COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md).

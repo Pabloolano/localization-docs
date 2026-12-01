@@ -1,12 +1,12 @@
 # Reportes e Impuestos DGI
 
-Módulo `l10n_uy_tax_reports`. Camino operativo bajo `Contabilidad → Uruguay → Impuestos`:
+Camino operativo bajo `Contabilidad → Uruguay → Impuestos`:
 
 | Menú | Para qué |
 |------|----------|
 | **Liquidación Mensual y Boleto de Pago** | **Camino principal 1376:** liquidadores → DJ → boleto → asientos (diario de impuestos) → candado; **TXT DGI** arma el 2181 |
 | **Tablero del ejercicio** | **Resumen fiscal del año:** una fila por mes (ventas, IVA, excedente, anticipos, OTT, IVA perdido, IVA DC gravada, DC activo/pasivos, IRPF 1146, boleto). El pie suma el ejercicio. Exportar Excel nativo. El mayor por cuenta es el **Balance de comprobación** |
-| **Liquidadores** | Detalle por impuesto (debug / revisión); aprobar exige grupo Aprobador |
+| **Liquidadores** | Detalle por impuesto; aprobar exige el grupo Aprobador |
 | **Formularios DGI** | Packs **1146 / 1144 / 2183 / 1050** (mismo flujo que la liquidación). **2181** es consulta del TXT ya calculado; no se crea ni se calcula ahí |
 
 Los ítems se muestran según los tildes de **Impuestos UY** en la compañía.
@@ -118,7 +118,7 @@ El código de línea del impuesto (`Línea 2181`) es el punto de partida; el rep
 - Instructivo GC/CEDE: el **502/503** es IVA ventas **a contribuyentes**; no se detallan consumidores finales ahí.
 - La pestaña **Exclusiones** lista lo que PADI rechazaría o no se puede informar; corregí el RUT en la ficha y volvé a calcular.
 - **505/506 plaza:** además del campo Línea 2181, entran solos los impuestos de compra con **Tipo IVA compras DJ 1376** directo/indirecto (22 % → 505, 10 % → 506). El 1376 sigue usando ese tipo para el prorrateo.
-- **IVA diferencia de cambio gravada** (asiento EXCH, flag en la línea, solo cobranzas): si la factura mezcla 10 % y 22 %, el IVA Art. 111 se **parte** en **503** y **502** según el IVA de esa factura. Una sola alícuota (o sin factura origen) usa la tasa más cercana a 10 % o 22 %. **501** si el partner no es contribuyente (la base usa la tasa efectiva de esa factura). No hace falta `tax_line_id`. Las compras con el mismo flag no entran al 1376 ni al 2181.
+- **IVA diferencia de cambio gravada** (asiento de diferencia de cambio, solo cobranzas): si la factura mezcla 10 % y 22 %, el IVA Art. 111 se **parte** en **503** y **502** según el IVA de esa factura. Una sola alícuota (o sin factura origen) usa la tasa más cercana a 10 % o 22 %. **501** si el contacto no es contribuyente (la base usa la tasa efectiva de esa factura). Las compras con la misma marca no entran al 1376 ni al 2181.
 - Importes de **ventas** (501/502/503) se guardan en positivo (como la DJ); las NC quedan negativas. El TXT **trunca** los decimales (no redondea). PADI admite ambos signos. En el 1376, si en un rubro las NC superan a las facturas, el neto de ese rubro queda negativo.
 - La línea **1** (importación) usa la misma cuenta de IVA importación del bloque DJ 1376 en Ajustes.
 

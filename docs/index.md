@@ -2,8 +2,6 @@
 
 Guías de **configuración** y **uso** de las localizaciones fiscales Uruguay y Paraguay, al estilo de la [documentación de usuario de Odoo](https://www.odoo.com/documentation/19.0/).
 
-Odoo 19 Enterprise. Textos genéricos: compañía demo, placeholders, sin datos de un cliente puntual.
-
 <div class="grid cards" markdown>
 
 -   **Uruguay**
@@ -58,16 +56,7 @@ Cada país, como en el manual de Odoo Accounting:
 Los menús se escriben como en Odoo: `Contabilidad → Configuración → Ajustes`.
 
 !!! warning "Ambiente de prueba"
-    En local, CFE y SIFEN se usan en **testing / test**. No apuntar Web Services de producción desde un entorno de desarrollo.
+    CFE y SIFEN se usan en **testing / test** hasta el pase a producción. No apuntes los servicios de producción desde un entorno de prueba.
 
 !!! note "Capturas"
-    Fotos de Odoo 19 sobre una base real. Se tapó nombre de **compañía**, RUT/RUC, chatter, certificados y menús o diarios propios de un cliente. Proveedores y montos se dejan como ejemplo.
-
-## Qué no va aquí
-
-- RUT, RUC, certificados, claves, CSC, CAE, timbrados o CDC reales
-- Nombres, cuentas o diarios de un cliente
-- Cavas y cualquier menú de un solo cliente
-- Liquidación Handy de un cliente (la pasarela del checkout sí: [Pago en la tienda](uruguay/pagos-web.md))
-- `l10n_uy_gov_reference` (todavía verde)
-- Onboarding de empresa (descartado)
+    Las fotos son de Odoo 19. Compañía, RUT/RUC, certificados y datos sensibles están tapados. Proveedores y montos se dejan como ejemplo.

@@ -1,8 +1,6 @@
 # Cotizador COMEX
 
-Módulo `comex_quote` (en implementación: el circuito de UI ya está; la IA y el catálogo NCM se siguen afinando).
-
-`Comex → Cotización → Cotizaciones`. Catálogo: **Consulta NCM**, agrupado por la **partida de 4 dígitos**; cada grupo se despliega para ver las aperturas. No es una app aparte: vive dentro de Comex.
+`Comex → Cotización → Cotizaciones`. Catálogo: **Consulta NCM**, agrupado por la **partida de 4 dígitos**; cada grupo se despliega para ver las aperturas. Vive dentro de Comex.
 
 **Cerrar cotización** deja la cotización histórica y guarda el NCM de cada línea de mercadería. No crea la orden de compra. **Crear OC** aparece después del cierre.
 

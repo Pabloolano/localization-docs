@@ -1,11 +1,11 @@
 # Tipo de cambio y diferencia — Paraguay
 
-Dos módulos distintos:
+Dos circuitos distintos:
 
-| Módulo | Qué hace |
-|--------|----------|
-| `l10n_py_currency_rate` | Cotización **comprador / vendedor** DNIT, por compañía |
-| `l10n_py_exchange_difference` | Revalúo IRE al cierre (Decreto 3182/2019) |
+| Circuito | Qué hace |
+|----------|----------|
+| Cotizaciones DNIT | Cotización **comprador / vendedor**, por compañía |
+| Diferencia de cambio | Revalúo IRE al cierre (Decreto 3182/2019) |
 
 No compartas el TC “a mano” entre empresas de la misma base.
 

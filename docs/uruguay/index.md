@@ -54,24 +54,10 @@ Localización fiscal Uruguay sobre Odoo 19: **CFE** ante DGI, impuestos, diarios
 
 </div>
 
-## Qué cubre esta localización
-
-| Tema | Módulo (orientativo) |
-|------|----------------------|
-| Núcleo CFE, tipos DGI, diarios | `l10n_uy_einvoice_base` |
-| Conector homologado (transporte XML/PDF) | p. ej. `l10n_uy_einvoice_proinfo` |
-| Representación impresa | `l10n_uy_einvoice_document` |
-| Consulta RUT | `l10n_uy_vat_query` |
-| Conciliación vs listado DGI | `l10n_uy_einvoice_conciliation` |
-| Reportes DGI (detalle / liquidación) | `l10n_uy_tax_reports` |
-| Diferencia de cambio | `l10n_uy_exchange_difference` |
-| Cheques propios y de terceros | `l10n_uy_check` |
-| Pago del checkout web | `payment_handy_button` |
-
-No sustituye el [manual nativo de Accounting](https://www.odoo.com/documentation/19.0/applications/finance/accounting.html): solo lo que agrega la localización.
+No sustituye el [manual nativo de Accounting](https://www.odoo.com/documentation/19.0/applications/finance/accounting.html): cubre lo que agrega la localización.
 
 !!! warning "Testing"
-    Hasta validar el circuito, **Modalidad de conexión = Testing**. No uses URLs ni credenciales de producción en un entorno de desarrollo.
+    Hasta validar el circuito, **Modalidad de conexión = Testing**. No uses direcciones ni credenciales de producción en un entorno de prueba.
 
 !!! note "Capturas"
-    Fotos de Odoo 19. Se tapó la compañía, el RUT y menús o diarios propios del cliente. Proveedores y montos se dejan.
+    Fotos de Odoo 19. Compañía y RUT están tapados. Proveedores y montos se dejan como ejemplo.

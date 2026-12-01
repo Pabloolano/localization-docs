@@ -1,8 +1,6 @@
 # Segunda moneda
 
-Módulos `account_secondary_currency`, `account_reports_second_currency` y `account_reports_second_currency_ledgers` (`localization-multi`).
-
-No es el TC DNIT ni la diferencia de cambio UY/PY. Es **otra moneda de presentación** (informes y precios). La factura **no** gana campos extra: la moneda del comprobante sigue siendo la nativa de Odoo.
+No es el tipo de cambio DNIT ni la diferencia de cambio de Uruguay o Paraguay. Es **otra moneda de presentación** (informes y precios). La factura no gana campos extra: la moneda del comprobante sigue siendo la de Odoo.
 
 ---
 
@@ -19,12 +17,12 @@ No es el TC DNIT ni la diferencia de cambio UY/PY. Es **otra moneda de presentac
 
 Dos vías (conviven):
 
-| Vía | Módulo | Qué ves |
-|-----|--------|---------|
-| 1 | `account_reports_second_currency` | Menús hermanos: **Balance Sheet (USD)**, **Profit and Loss (USD)**, **Cash Flow Statement (USD)** (el ISO es el de la compañía) |
-| 2 | `account_reports_second_currency_ledgers` | Columnas extra en mayor, trial balance y antigüedad (Debe/Haber/Saldo en la 2.ª moneda) |
+| Vía | Qué ves |
+|-----|---------|
+| Informes hermanos | **Balance Sheet (USD)**, **Profit and Loss (USD)**, **Cash Flow Statement (USD)** (el código es el de la compañía) |
+| Columnas extra | Debe, Haber y Saldo en la segunda moneda en mayor, balance de comprobación y antigüedad |
 
-Si no hay 2.ª moneda, los menús de la vía 1 quedan sin sufijo ISO.
+Si no hay segunda moneda, los informes hermanos quedan sin sufijo de moneda.
 
 En los informes de Contabilidad, el filtro **Convertir a** admite **varias monedas a la vez**: cada una suma una columna. **Mostrar también en** (la moneda de la compañía) las deja lado a lado, por ejemplo pesos y dólares. **Sin conversión** vacía esa lista.
 

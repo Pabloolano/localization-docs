@@ -1,12 +1,8 @@
 # Pagos: imputación y anticipos
 
-| Módulo | Dónde | Qué hace |
-|--------|--------|----------|
-| `account_payment_register_allocation` | Wizard **Registrar pago** y pestaña del pago | Partir el pago entre facturas a mano, y dejar el histórico en el pago |
-| `account_payment_allocation_approvals` | Pago saliente + app **Aprobaciones** | Exige solicitud Approvals aprobada antes de **Confirmar** (configurable por compañía) |
-| `sale_payment_advance` | Pedido de venta | Cobrar una seña y conciliarla |
+Podés partir un pago entre facturas a mano (en el pago o en **Registrar pago**), dejar el histórico en el pago, cobrar una seña desde el pedido y, si la compañía lo activa, exigir aprobación antes de confirmar un pago saliente.
 
-Los caminos de imputación conviven. La aprobación es un gate opcional encima del pago saliente; no cambia la imputación.
+Los caminos de imputación conviven. La aprobación no cambia la imputación.
 
 ---
 
@@ -46,15 +42,15 @@ Si no agrupás, o hay una sola factura, el bloque del wizard no se muestra. El p
 
 ## Aprobación de pagos salientes
 
-Requiere Enterprise **Approvals** y el módulo `account_payment_allocation_approvals`.
+Requiere la aplicación **Aprobaciones** de Odoo Enterprise.
 
 1. **Ajustes → Contabilidad → Aprobación de pagos**: activar **Aprobar pagos salientes**, elegir categoría (default *Pago a proveedor*) y monto mínimo (`0` = todos los salientes, incluidos importes chicos; usá un valor > 0 para limitar).
 2. En **Aprobaciones → Configuración → Categorías**, poné al menos un aprobador **distinto** de quien registra el pago (CFO / tesorería). Si el único aprobador sos vos, el envío se bloquea.
-3. En un pago **saliente** en borrador: botón **Enviar a aprobación**. Arma sola la solicitud Approvals con contacto, monto, diario y facturas imputadas, la envía a los aprobadores y te deja en el pago. El smart button **Aprobación** abre la solicitud si querés verla.
+3. En un pago **saliente** en borrador: botón **Enviar a aprobación**. Arma sola la solicitud de aprobación con contacto, monto, diario y facturas imputadas, la envía a los aprobadores y te deja en el pago. El botón **Aprobación** abre la solicitud.
 4. El aprobador acepta en **Aprobaciones** (actividad / mail con link a Odoo).
 5. Vuelve al pago → **Confirmar**. Si cambiás monto, contacto, moneda, fecha, **diario** o la **imputación**, se anula la solicitud y hay que enviar de nuevo.
 
-Los cobros (inbound) no pasan por este gate.
+Los cobros no pasan por esta aprobación.
 
 ---
 

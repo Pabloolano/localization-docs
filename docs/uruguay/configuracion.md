@@ -19,16 +19,16 @@ Ve a `Ajustes → Empresas` y abrí la compañía (o creá una nueva). El país 
 
 1. **País fiscal:** Uruguay. Sin esto no aparecen menús ni validaciones CFE.
 2. **Moneda** de la compañía (habitualmente UYU; el USD se opera como moneda de transacción).
-3. **RUT** en el campo nativo `vat`, con el tipo de documento RUT.
+3. **RUT** en la identificación fiscal, con el tipo de documento RUT.
 4. **Razón social** y **nombre de fantasía** (van al CFE).
 5. Dirección, ciudad y datos de contacto del emisor.
 6. **Tipo de contribuyente:** régimen general o monotributo, según la empresa.
 
 !!! tip
-    El RUT se carga como en cualquier contacto Odoo (`vat`). No inventes un campo paralelo.
+    El RUT se carga como en cualquier contacto Odoo. No hace falta un campo aparte.
 
 !!! warning
-    En este manual no se publican RUT reales. En demo usá un placeholder o un RUT de prueba del ambiente Testing.
+    En prueba usá un RUT del ambiente Testing, no el de producción.
 
 ---
 
@@ -41,7 +41,7 @@ En la misma ficha de compañía, pestaña **CFE** (solo si el país fiscal es Ur
 | Campo | Qué hace |
 |-------|----------|
 | **Facturación electrónica activa** | Prende o apaga la comunicación CFE. Apagado = no emite ni consulta al conector. |
-| **Proveedor de factura electrónica** | Conector homologado. Las opciones las agrega el módulo del conector (p. ej. Proinfo). |
+| **Proveedor de factura electrónica** | Conector homologado (por ejemplo Proinfo). |
 | **Modalidad de conexión** | **Testing** o **Producción**. |
 | **URL Testing / URL Producción** | Web Service del conector. En desarrollo, solo Testing. |
 | **Usuario / contraseña / API key** | Credenciales del **ambiente activo**. Hay slot Testing y slot Producción: no los mezcles. |
@@ -93,9 +93,7 @@ Cada diario de venta se ata al tipo que debe emitir (e-Factura vs e-Ticket, etc.
 
 ## 5. Consulta RUT
 
-En el **contacto**, con tipo RUT y número cargado: acción de consulta (módulo `l10n_uy_vat_query`). Completa o valida razón social y estado ante DGI.
-
-No hace falta pegar padrones de un cliente en el repositorio: la consulta corre contra el servicio configurado.
+En el **contacto**, con tipo RUT y número cargado: acción de consulta. Completa o valida razón social y estado ante DGI.
 
 ---
 
@@ -109,7 +107,7 @@ Antes de pasar a Producción:
 4. Revisar estado CFE (aceptado / observado / rechazado).
 5. **Imprimir** (un solo botón nativo) y **Enviar** (flujo nativo de Odoo).
 
-Pasar **Modalidad de conexión** a Producción es una decisión explícita de go-live, no un default.
+Pasar **Modalidad de conexión** a Producción es una decisión explícita, no el valor por defecto.
 
 ---
 

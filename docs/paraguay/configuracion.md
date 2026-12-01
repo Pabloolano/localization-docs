@@ -19,11 +19,11 @@ Orden recomendado:
 
 1. **País fiscal:** Paraguay. La pestaña SIFEN y los menús Paraguay **solo** aparecen con país fiscal PY.
 2. **Moneda** (habitualmente PYG).
-3. **RUC** en `vat` con formato `cuerpo-DV`. Los campos RUC/DV SIFEN son **solo lectura**: salen de ese `vat`.
+3. **RUC** en la identificación fiscal, con formato `cuerpo-DV`. Los campos RUC/DV de SIFEN son **solo lectura**: salen de esa identificación.
 4. Dirección del emisor (calle, número de casa, geo DNIT).
 
 !!! warning
-    Sin país fiscal Paraguay no configures SIFEN “a ciegas” en una compañía Uruguay: la UI está gated a propósito.
+    Sin país fiscal Paraguay no aparece la pestaña SIFEN.
 
 ---
 
@@ -35,13 +35,13 @@ Misma ficha de compañía → pestaña **SIFEN**. Equivalente de menú: `Contabi
 
 | Campo | Qué hace |
 |-------|----------|
-| **Facturación electrónica activa** | Prende el conector (`sifen`). Apagado = no envía ni consulta DNIT (útil si esa empresa solo registra papel RG90). |
+| **Facturación electrónica activa** | Prende el envío a SIFEN. Apagado = no envía ni consulta DNIT (si esa empresa solo registra papel RG90). |
 | **Modalidad de conexión** | **Testing** o **Producción**. Al cambiar, Odoo **intercambia el timbrado** (test = RUC del emisor en 8 dígitos; prod = timbrado Marangatu). |
 | **URL semáforo e-kuatia** | Abre el semáforo DNIT (qué servicios SIFEN están operativos). |
-| **Certificado digital** | Slot **Test** y slot **Producción**: archivo `.p12` + clave. Puede ser el mismo archivo en ambos; las claves no se publican. |
+| **Certificado digital** | **Test** y **Producción**: archivo `.p12` + clave. Puede ser el mismo archivo en ambos. |
 | **CSC (QR)** | Id CSC + CSC. **Test y Producción son distintos.** |
 
-Al prender FE, Odoo exige cert + clave + Id CSC + CSC del **ambiente activo**. Si el slot está vacío, falla al emitir (no hay fallback viejo).
+Al prender facturación electrónica, Odoo exige certificado, clave, Id CSC y CSC del **ambiente activo**. Si falta alguno, no se puede emitir.
 
 ### CSC de Testing (público DNIT)
 
@@ -76,7 +76,7 @@ Notebook bajo SIFEN, o `Contabilidad → Paraguay → Facturación electrónica`
 ![Puntos de expedición (dPunExp)](img/odoo-puntos.jpg)
 
 1. **Timbrado**
-    - Testing: número = RUC del emisor en 8 dígitos (`zfill`), con vigencia de la habilitación de prueba.
+    - Testing: número = RUC del emisor en 8 dígitos, con vigencia de la habilitación de prueba.
     - Producción: timbrado electrónico Marangatu. Odoo lo guarda aparte y lo **reactiva** al volver a Producción.
 2. **Establecimiento** (`dEst`, 3 dígitos): calle, **número de casa**, teléfono, email, departamento / distrito / ciudad DNIT. Botón **Tomar de la compañía** si el domicilio es el mismo.
 3. **Punto de expedición** (`dPunExp`, 3 dígitos) ligado al establecimiento.
@@ -98,21 +98,21 @@ Pestaña **Correo SIFEN** en la compañía:
 
 ![Correo SIFEN: enviar al aprobar el DE](img/odoo-correo-sifen.jpg)
 
-1. Una `mail.template` sobre `account.move` (y otra de `stock.picking` solo si emiten e-remito).
+1. Una plantilla de correo de facturas (y otra de albaranes solo si emiten e-remito).
 2. Activar **Enviar correo al aprobar DE**.
-3. Elegir plantilla (el modelo tiene que coincidir).
-4. Marcar los tipos de DE (`iTiDE`) que disparan el mail.
-5. SMTP saliente operativo.
+3. Elegir plantilla.
+4. Marcar los tipos de DE que disparan el mail.
+5. Correo saliente operativo.
 
-Asunto y cuerpo se editan en la plantilla / campos de compañía, **no** en Python. Al aprobar (envío o consulta de lote), si el partner tiene email, se manda XML + KuDE.
+Asunto y cuerpo se editan en la plantilla o en la compañía. Al aprobar (envío o consulta de lote), si el contacto tiene email, se manda XML + KuDE.
 
-Cobranza / recordatorios: seguimiento nativo de Odoo (`account_followup`), no un wizard paralelo.
+Cobranza / recordatorios: el seguimiento nativo de Odoo, no un asistente paralelo.
 
 ---
 
 ## 6. Hosts DNIT
 
-`Contabilidad → Configuración → Ajustes` → bloque SIFEN (hosts). Override por compañía solo si hace falta.
+`Contabilidad → Configuración → Ajustes` → bloque SIFEN (servidores). Cambiá los de esta compañía solo si no usa los de DNIT.
 
 | Ambiente | Uso |
 |----------|-----|

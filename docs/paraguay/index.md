@@ -42,22 +42,8 @@ Localización fiscal Paraguay sobre Odoo 19: **SIFEN** (DNIT), plan de cuentas, 
 
 </div>
 
-## Qué cubre esta localización
-
-| Tema | Módulo (orientativo) |
-|------|----------------------|
-| Plan de cuentas y geo/RUC base | `l10n_py` |
-| Masters SIFEN en compañía y factura | `l10n_py_einvoice_base` |
-| Conector mTLS / SOAP DNIT | `l10n_py_einvoice_sifen` |
-| KuDE + correo al aprobar | `l10n_py_einvoice_document` |
-| DE recibidos | `l10n_py_de_received` |
-| Consulta RUC | `l10n_py_ruc_query` |
-| TC DNIT | `l10n_py_currency_rate` |
-| RG90 / Form 120 / Form 500 / EEFF / RG 77 / Libro IVA | `l10n_py_tax_reports` |
-| Diferencia de cambio | `l10n_py_exchange_difference` |
-
 !!! warning "SIFEN Test"
-    En implementación y en local: **Modalidad de conexión = Testing**. No se documenta ni se prueba emisión a producción desde un entorno de desarrollo.
+    Hasta el pase a producción: **Modalidad de conexión = Testing**. No uses el ambiente de producción desde un entorno de prueba.
 
 !!! note "Capturas"
-    Fotos de Odoo 19. Se tapó la compañía, el RUC, el chatter y los certificados. Clientes y montos se dejan como ejemplo.
+    Fotos de Odoo 19. Compañía, RUC y certificados están tapados. Contactos y montos se dejan como ejemplo.

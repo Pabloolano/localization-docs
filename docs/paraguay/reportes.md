@@ -1,8 +1,8 @@
 # Reportes DNIT
 
-Módulo `l10n_py_tax_reports`. RG90, Form 120, Form 500, EEFF, RG 77 y Libro IVA son
-**documentos persistentes** (lista + formulario, un registro por período).
-Ya no son wizards. No mezclan saldos entre empresas.
+RG90, Form 120, Form 500, EEFF, RG 77 y Libro IVA son
+**documentos** (lista + formulario, un registro por período).
+No mezclan saldos entre empresas.
 
 `Contabilidad → Paraguay → Reportes DNIT`:
 
@@ -58,7 +58,7 @@ No se publica el archivo ni el RUC.
 3. **Aprobar.** Queda en la lista (`F120/…`).
 4. **Exportar XLSX** para tipear casillas en Marangatu. **Exportar PDF** es apoyo interno.
 
-La DJ oficial se carga en Marangatu a mano. Si el tax de la factura está mal, el 120 miente.
+La DJ oficial se carga en Marangatu a mano. Si el impuesto de la factura está mal configurado, el 120 sale incompleto.
 Una línea con IVA 5 y 10 parte la base; no la duplica.
 Las **notas de crédito** van a las casillas de devolución (15 / 34 / 37) con
 importe **positivo**; el total (cas. 18 / 24 / 43) las resta. No restan en la
@@ -92,7 +92,7 @@ depreciación). **No** es la DJ Form. 500 (casillas web en Marangatu).
 El PDF y el XLSX muestran las mismas hojas. Las notas se editan en el formulario
 y salen al exportar (no hace falta recalcular).
 
-Usa el código DNIT de cada cuenta (`l10n_py_dnit_code` en [Cuentas](cuentas.md)).
+Usa el código DNIT de cada cuenta (ver [Cuentas](cuentas.md)).
 Si falta, el cálculo se corta. Las cuentas hijas se **suman al padre oficial**
 (el planilla DNIT tiene menos filas que el plan NIC).
 
@@ -118,8 +118,7 @@ Anexo para archivo y cuando auditoría lo pide. Se archiva junto al Balance
 (EEFF RG 49/14) como `RUC_AÑO_EEFF`. **No** es el Anexo 6 de apoyo del EEFF
 (ese solo muestra saldos de cuentas PPE).
 
-Los bienes salen del módulo nativo **Activos** (requiere Assets /
-`account_asset`). En cada activo, pestaña **Fiscal PY (RG 77)**, se cargan
+Los bienes salen de **Activos**. En cada activo, pestaña **Fiscal PY (RG 77)**, se cargan
 % residual fiscal, vida útil fiscal y coeficiente de revalúo. Si no hay
 parámetros fiscales, se usan los valores contables. Para forzar residual
 fiscal 0 %, cargá la vida útil fiscal y dejá el % en 0.

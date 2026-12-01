@@ -51,7 +51,7 @@ Envío **asíncrono** por defecto: SIFEN devuelve ticket de lote; Odoo consulta 
 En la lista: columna **Estado SIFEN**. El XML crudo está en el smart button SIFEN.
 
 !!! note "Adenda"
-    El texto de términos / `narration` va al **KuDE PDF**. No se manda como `dInfAdic` en el XML (DNIT lo rechaza).
+    El texto de términos y condiciones va al **KuDE PDF**. No se manda como información adicional en el XML: DNIT lo rechaza.
 
 ---
 

@@ -1,8 +1,6 @@
 # Despachante de aduana
 
-Módulo `customs_broker`, repo `custom_broker`. App **Despachante**.
-
-Sirve para cualquier despachante. No envía el trámite a la aduana: la liquidación se anota a mano.
+App **Despachante**. No envía el trámite a la aduana: la liquidación se anota a mano.
 
 ---
 
