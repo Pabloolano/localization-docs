@@ -54,7 +54,7 @@ Las **notas de crédito** (devolución al cliente o del proveedor) entran con el
 
 `Contabilidad → Configuración → Ajustes`, bloque **Estado de cuenta del contacto**: elegí los diarios de revaluación.
 
-Las líneas **sin conciliar** de esos diarios no entran al informe: son revaluaciones de cambio de fin de mes, no deuda del contacto. Tampoco entra una conciliación que queda entera dentro de esos diarios (por ejemplo un asiento de revaluación contra el diario de diferencia de cambio). Si una línea está conciliada con una factura o un pago, sí aparece.
+Las líneas que no están conciliadas por completo (abiertas o con un resto) no entran al informe. El resto sigue en el aviso de la pantalla. Tampoco entra una conciliación que queda entera dentro de esos diarios (por ejemplo un asiento de revaluación contra el diario de diferencia de cambio). Si la conciliación completa incluye una factura o un pago, sí aparece.
 
 ---
 
@@ -65,7 +65,7 @@ Si el saldo final por moneda no coincide con el residual del contacto, el formul
 - hay revaluaciones excluidas que todavía están en el mayor;
 - una factura en una moneda se pagó en otra (el informe separa por moneda; el mayor no).
 
-El control se hace solo si el período llega hasta hoy (o no tiene fecha final). El aviso no sale en el PDF ni en el Excel.
+El control se hace solo si el período llega hasta hoy (o no tiene fecha final). El aviso se ve solo en pantalla: no sale en el PDF, ni en el Excel, ni en el correo.
 
 ---
 
