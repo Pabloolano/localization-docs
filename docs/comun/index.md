@@ -38,7 +38,13 @@ Módulos que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Parag
 
     ---
 
-    Precios e informes en otra moneda de presentación.
+    Precios e informes en otra moneda de presentación. Convertir a varias a la vez.
+
+-   **[Extracto Itaú](extractos.md)**
+
+    ---
+
+    Importar el .xls de Itaú Uruguay sin recortar la cabecera.
 
 </div>
 

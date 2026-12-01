@@ -16,7 +16,7 @@ Operación diaria con CFE ya configurado en **Testing** (o Producción, si esa c
 3. Partner: RUT si es e-Factura; consumidor final si es e-Ticket (según reglas DGI).
 4. Líneas, impuestos, plazo de pago.
 5. **Confirmar.** Odoo arma el CFE y lo manda al conector (Testing o Producción según la compañía).
-6. Esperá el estado (aceptado / observado / rechazado). El detalle queda en el chatter y en los campos CFE del move.
+6. Esperá el estado (aceptado / observado / rechazado). **Pendiente de Aceptación Comprobante** es espera de DGI, no un rechazo: no reenvíes. El detalle queda en el chatter y en los campos CFE del move.
 
     ![Factura: Imprimir, Enviar y estado CFE](img/odoo-factura-form.jpg)
 
@@ -25,6 +25,8 @@ En la pestaña **Factura Electrónica** del mismo comprobante: serie, número, t
     ![Pestaña Factura Electrónica: serie, número y tipo](img/odoo-factura-cfe.jpg)
 
 Si DGI/el conector **rechaza**: corregí el motivo y volvé a confirmar según el circuito del conector (no inventes un número a mano).
+
+Un **e-Recibo** (cobranza) usa la misma serie que las facturas: ese número **no** deja la factura siguiente en rojo. Un hueco real sí.
 
 ### Imprimir
 
@@ -39,9 +41,19 @@ El estilo (Light, Bubble, Striped, etc.) es el de **Ajustes → Ajustes generale
 
 Los comprobantes **recibidos** (bandeja) siguen usando el PDF del proveedor: es el comprobante del emisor, no una factura nuestra.
 
+El cron **Descargar Comprobantes Recibidos** baja la bandeja solo. Del día 1 al 10 de cada mes pide los últimos 365 días, para los CFE que llegan tarde a Proinfo. Desde el día 11 pide solo el mes en curso. Lo que ya estaba no se duplica.
+
 ### Enviar
 
 Botón **Enviar** (asistente nativo `account.move.send`). Usá una **plantilla de correo** de la compañía (asunto y cuerpo editables). No hardcodear el mail al cliente en código.
+
+---
+
+## Pedido de venta
+
+En el pedido, **Orden de compra** del cliente pasa a la factura y al XML CFE.
+
+**Aplicar redondeo** aparece si en `Ajustes → Ventas` está **Habilitar redondeo en la venta** (solo compañía Uruguay). Hace falta un producto tildado **Es producto de redondeo**. El botón agrega o ajusta esa línea.
 
 ---
 
@@ -98,6 +110,14 @@ Menú: `Contabilidad → Proveedores → Pagos electrónicos`.
 5. **Factura** abre las facturas de proveedor y **Pago** abre el pago. Debajo del nombre del pago figura **Pago electrónico Nº** con serie, tipo y número. El PDF del recibo queda como **adjunto principal en el chatter** de la línea (y se copia al pago interno). La pestaña **XML** muestra el XML. Ya no hay pestaña PDF.
 
 Si falta el PDF, el comprobante del medio, una factura citada, o el monto no coincide con el saldo, no se registra un pago nuevo.
+
+---
+
+## Recibo de pago (sin CFE)
+
+**Imprimir** en un cobro o pago que **no** es resguardo ni CFE baja **Recibo de Pago**. El archivo se llama `Recibo …`, no Resguardo.
+
+En el PDF: domicilio de la compañía (calle + complemento), **Forma de pago** = nombre del **diario**, y las facturas conciliadas (número CFE; si la factura no tiene CFE, su referencia). Sin facturas, el memo.
 
 ---
 

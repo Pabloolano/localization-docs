@@ -33,6 +33,8 @@ Chequeras: `Contabilidad → Cheques → Chequeras` (o Configuración → Cheque
 
 **Anular** solo si todavía no lo debitó el banco.
 
+**Restablecer a borrador** en el pago no pierde el cheque propio: queda en el pago y reconfirmar no lo vuelve a entregar. En un cheque de terceros, deshace esa entrega. Si el cheque ya tiene operaciones posteriores, hay que revertirlas antes.
+
 Informe: `Contabilidad → Cheques → Informes → Provisión de Cheques Propios`.
 
 ---
@@ -59,3 +61,4 @@ agotarse) salen por mail HTML; la imagen del cheque, si hay, va al chatter.
 
 - [Uso](uso.md)
 - [Pagos](../comun/pagos.md)
+- [Extracto Itaú](../comun/extractos.md)

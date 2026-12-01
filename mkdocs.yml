@@ -40,6 +40,10 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+# Borrador local; Handy no se publica (regla del manual).
+exclude_docs: |
+  uruguay/pagos-web.md
+
 plugins:
   - search:
       lang: es
@@ -86,6 +90,7 @@ nav:
       - Pagos: comun/pagos.md
       - Estado de cuenta: comun/estado-cuenta.md
       - Segunda moneda: comun/multimoneda.md
+      - Extracto Itaú: comun/extractos.md
   - COMEX:
       - comex/index.md
       - Carpetas: comex/carpetas.md

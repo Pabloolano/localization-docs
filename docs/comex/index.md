@@ -1,8 +1,8 @@
 # COMEX
 
-Módulos `comex` (menú **COMEX**) y `comex_quote` (app aparte **COMEX Cotizador**).
+Módulos `comex` y `comex_quote`. Todo vive en el menú **Comex** (tablero, embarques, carpetas y **Cotización**). No es una app aparte.
 
-Sirve para agrupar una importación o exportación (OC/OV, facturas, recepciones, DUA y prorrateo de costos) y, aparte, armar un presupuesto de importación a partir de una factura comercial.
+Sirve para agrupar una importación o exportación (OC/OV, facturas, recepciones, DUA y prorrateo de costos) y armar un presupuesto de importación a partir de una factura comercial.
 
 <div class="grid cards" markdown>
 
@@ -10,7 +10,7 @@ Sirve para agrupar una importación o exportación (OC/OV, facturas, recepciones
 
     ---
 
-    Importación / exportación, estados, DUA, facturas y costo en destino.
+    Tablero, embarques, estados, DUA, facturas y costo en destino.
 
 -   **[Cotizador](cotizador.md)**
 

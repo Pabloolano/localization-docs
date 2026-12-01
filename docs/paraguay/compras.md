@@ -58,7 +58,7 @@ Carga manual de XML sigue disponible aunque el IMAP esté apagado.
 En el contacto (compañía fiscal PY):
 
 1. Tipo de ID **RUC** y número `NNNNNNN-D`.
-2. Acción **Consulta RUC** (también hay wizard en `Contabilidad → Paraguay`).
+2. Acción **Consulta RUC** (también hay wizard en `Contabilidad → Paraguay`). La ven quienes facturan (grupo **Facturación**); no hace falta ser administrador de contabilidad.
 
 ![Contacto Paraguay con tipo RUC](img/odoo-partner-ruc.jpg)
 

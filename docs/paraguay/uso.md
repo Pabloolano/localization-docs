@@ -13,8 +13,8 @@ Día a día con SIFEN en **Testing** (o Producción, solo si esa compañía ya h
 
     ![Lista de facturas: número FE y Estado SIFEN](img/odoo-facturas.jpg)
 2. Diario de ventas, contacto con tipo de documento, calle y **número de puerta**. Si el país es Paraguay: geo DNIT. Si el país es otro: no hace falta departamento ni ciudad DNIT (la operación sale B2F).
-3. Líneas e IVA (10 / 5 / exento).
-4. En **borrador**, pestaña SIFEN: tipo de DE, condición de venta, presencia, cuotas si aplica, documento asociado si es NC/ND.
+3. Líneas e IVA (10 / 5 / exento). Un **descuento** en la línea o en el comprobante se informa en el XML (NT 13); no hace falta retocar importes a mano para que SIFEN acepte. Los montos contables no cambian.
+4. En **borrador**, pestaña SIFEN: tipo de DE, condición de venta, presencia, cuotas si aplica, documento asociado si es NC/ND. Esa pestaña (y Fiscal PY) la ve el grupo **Facturación**; sin ese grupo se puede armar el borrador, no confirmar ni tocar SIFEN.
 5. **Confirmar.** Odoo publica el número (`FE 001-001-…`) y envía el lote a SIFEN.
 6. Los datos SIFEN del comprobante quedan de **solo lectura** (ya se transmitió).
 
@@ -63,7 +63,7 @@ Documento asociado al DE original (referencia SIFEN). Mismo circuito de lote. No
 
 ## Imprimir y enviar
 
-1. **Imprimir:** KuDE (PDF con QR) si el DE está aprobado.
+1. **Imprimir:** KuDE (PDF con QR) si el DE está aprobado. Con muchas líneas el cuerpo se estira; no se recorta la tabla.
 2. **Enviar:** asistente nativo. Adjuntos: KuDE + XML, según la plantilla de **Correo SIFEN**.
 3. Mail automático: al pasar a Aprobado, si la compañía tiene el toggle y el tipo marcado.
 

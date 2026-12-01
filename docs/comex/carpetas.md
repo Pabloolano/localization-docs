@@ -36,7 +36,7 @@ Estados exportación: Borrador → Confirmado → En tránsito → Entregado →
 
 Una factura de proveedor con costo en destino no se postea sin carpeta (o el check **No pertenece a operación COMEX**).
 
-`COMEX → Facturas sin carpeta` (admin): el pendiente a enganchar. Smart buttons: OC, OV, facturas, recepciones, costo en destino.
+`COMEX → Facturas sin carpeta` (admin): el pendiente a enganchar. Smart buttons: OC, OV, facturas, recepciones, costo en destino. Abrir la factura no exige ser responsable de inventario.
 
 Pestaña **Prorrateo**: matriz producto × costo. Si una columna queda en 0/0, el administrador COMEX ve **Quitar columna**. Al sincronizar, una columna sin factura y sin un monto manual también se va, mientras la carpeta no esté validada. En cada fila, **Solo…** deja esa mercadería en una columna (el recargo, por ejemplo) y la saca del flete y del resto. Una celda manual o excluida se reparte de nuevo en el servidor, igual que en la pantalla. **Excel** baja esa misma grilla. El rótulo de la columna de mercadería sigue el incoterm de la OC (Valor FOB, Valor CIF, …). Si la factura del proveedor parte flete o seguro, esa columna pasa a llamarse **Valor mercadería**. **Costo en Origen** y los demás gastos van en columnas aparte. Mientras la carpeta está abierta usa **cantidad comprada** y suma facturas en borrador (para ver cuánto hay que desembolsar). El **costo en destino** nativo no se crea hasta **Validar LC**, contra lo posteado y lo recibido.
 
