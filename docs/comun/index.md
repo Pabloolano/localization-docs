@@ -32,7 +32,7 @@ Módulos que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Parag
 
     ---
 
-    Cuenta corriente del contacto por moneda, con comprobantes del pago.
+    Mayor del contacto por moneda, canjes, revaluaciones y aviso de saldo.
 
 -   **[Segunda moneda](multimoneda.md)**
 
@@ -48,4 +48,4 @@ Módulos que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Parag
 
 </div>
 
-COMEX tiene [sección propia](../comex/index.md). Quedan fuera: Cavas, Handy, gov_reference (verde) y onboarding (descartado).
+COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md). Quedan fuera: Cavas, liquidación Handy de un cliente, gov_reference (verde) y onboarding (descartado).

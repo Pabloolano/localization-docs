@@ -40,10 +40,6 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
-# Borrador local; Handy no se publica (regla del manual).
-exclude_docs: |
-  uruguay/pagos-web.md
-
 plugins:
   - search:
       lang: es
@@ -74,6 +70,7 @@ nav:
       - Conciliación DGI: uruguay/conciliacion.md
       - Reportes DGI: uruguay/reportes.md
       - Diferencia de cambio: uruguay/diferencia-cambio.md
+      - Pago en la tienda: uruguay/pagos-web.md
   - Paraguay:
       - paraguay/index.md
       - Configuración: paraguay/configuracion.md

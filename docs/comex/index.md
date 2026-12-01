@@ -29,6 +29,6 @@ Sirve para agrupar una importación o exportación (OC/OV, facturas, recepciones
 ## Qué no va aquí
 
 - Cavas Marcela y cualquier menú de un solo cliente
-- Handy
+- Liquidación Handy de un cliente (el checkout: [Pago en la tienda](../uruguay/pagos-web.md))
 - `l10n_uy_gov_reference` (todavía verde)
 - Onboarding de empresa (descartado)

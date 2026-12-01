@@ -67,6 +67,7 @@ Los menús se escriben como en Odoo: `Contabilidad → Configuración → Ajuste
 
 - RUT, RUC, certificados, claves, CSC, CAE, timbrados o CDC reales
 - Nombres, cuentas o diarios de un cliente
-- Cavas, Handy y cualquier menú de un solo cliente
+- Cavas y cualquier menú de un solo cliente
+- Liquidación Handy de un cliente (la pasarela del checkout sí: [Pago en la tienda](uruguay/pagos-web.md))
 - `l10n_uy_gov_reference` (todavía verde)
 - Onboarding de empresa (descartado)

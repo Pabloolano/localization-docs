@@ -12,6 +12,7 @@ wizard o captura que el usuario ve.
 - Páginas en `docs/`; nav en `mkdocs.yml`.
 - `mkdocs build --strict` antes de cerrar.
 - Tapar compañía, RUT/RUC, chatter, certificados, timbrados, menús de cliente.
-- No documentar Cavas, Handy, gov_reference (verde) ni onboarding.
+- No documentar Cavas, liquidación Handy de un cliente, gov_reference (verde) ni onboarding.
+- La pasarela del checkout sí: `docs/uruguay/pagos-web.md`.
 - COMEX y el cotizador sí: `docs/comex/`.
 - No pushear salvo que el usuario lo pida.

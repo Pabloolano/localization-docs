@@ -184,3 +184,4 @@ El circuito completo (calcular, aprobar, TXT / 1376) está en [Reportes DGI](rep
 - [Reportes DGI](reportes.md)
 - [Diferencia de cambio](diferencia-cambio.md)
 - [Cheques](cheques.md)
+- [Pago en la tienda](pagos-web.md)

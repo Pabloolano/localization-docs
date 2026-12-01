@@ -46,6 +46,12 @@ Localización fiscal Uruguay sobre Odoo 19: **CFE** ante DGI, impuestos, diarios
 
     Gravada IVA y revalúos IRAE.
 
+-   **[Pago en la tienda](pagos-web.md)**
+
+    ---
+
+    Checkout del carrito con la pantalla de pago de Handy.
+
 </div>
 
 ## Qué cubre esta localización
@@ -60,6 +66,7 @@ Localización fiscal Uruguay sobre Odoo 19: **CFE** ante DGI, impuestos, diarios
 | Reportes DGI (detalle / liquidación) | `l10n_uy_tax_reports` |
 | Diferencia de cambio | `l10n_uy_exchange_difference` |
 | Cheques propios y de terceros | `l10n_uy_check` |
+| Pago del checkout web | `payment_handy_button` |
 
 No sustituye el [manual nativo de Accounting](https://www.odoo.com/documentation/19.0/applications/finance/accounting.html): solo lo que agrega la localización.
 

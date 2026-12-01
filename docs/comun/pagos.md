@@ -70,3 +70,10 @@ En un pedido **confirmado** con saldo:
 ![Pedido confirmado: Receive Payment, Paid y Amount Due](img/odoo-anticipo.jpg)
 
 Varios anticipos parciales sobre el mismo pedido están permitidos.
+
+---
+
+## Véase también
+
+- [Estado de cuenta](estado-cuenta.md)
+- [Pago en la tienda](../uruguay/pagos-web.md)
