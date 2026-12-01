@@ -17,9 +17,10 @@ Si elegís un contacto hijo, el informe usa el comercial.
 
 1. **Contacto** y, si hay varias compañías, **Empresa** (con una sola queda fija).
 2. **Ver como:** **Cliente (lo que nos debe)** o **Proveedor (lo que le debemos)**.
-3. **Período** es un solo rango (desde–hasta). Debajo: **Año en curso**, después **Todos los movimientos**.
-4. **Actualizar** arma el listado (saldo inicial + movimientos del período).
-5. **PDF** / **Excel** / **Enviar por mail** usan el mismo contenido. El mail adjunta PDF y Excel a la plantilla *Estado de cuenta*.
+3. **Monedas:** vacío muestra todas. El desplegable lista las monedas en las que el contacto tiene movimientos en esa compañía. El filtro usa la moneda del comprobante: una factura en USD sale solo al elegir USD, aunque la contabilidad esté en pesos.
+4. **Período** es un solo rango (desde–hasta). Debajo: **Año en curso**, después **Todos los movimientos**.
+5. **Actualizar** arma el listado (saldo inicial + movimientos del período). Si la moneda elegida no tiene movimientos ni saldo en el período, el informe dice «Sin movimientos en …» y no muestra la tabla.
+6. **PDF** / **Excel** / **Enviar por mail** usan el mismo filtro. El PDF y el mail dicen en el encabezado qué moneda incluyen («Monedas: todas» o «Moneda: USD»).
 
 ![Estado de cuenta: Período, PDF y Excel](img/odoo-estado-cuenta.jpg)
 
@@ -53,7 +54,7 @@ Las **notas de crédito** (devolución al cliente o del proveedor) entran con el
 
 `Contabilidad → Configuración → Ajustes`, bloque **Estado de cuenta del contacto**: elegí los diarios de revaluación.
 
-Las líneas **sin conciliar** de esos diarios no entran al informe: son revaluaciones de cambio de fin de mes, no deuda del contacto. Si una línea de esos diarios está conciliada con una factura o un pago, sí aparece.
+Las líneas **sin conciliar** de esos diarios no entran al informe: son revaluaciones de cambio de fin de mes, no deuda del contacto. Tampoco entra una conciliación que queda entera dentro de esos diarios (por ejemplo un asiento de revaluación contra el diario de diferencia de cambio). Si una línea está conciliada con una factura o un pago, sí aparece.
 
 ---
 
