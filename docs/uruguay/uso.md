@@ -43,7 +43,7 @@ Los comprobantes **recibidos** (bandeja) siguen usando el PDF del proveedor: es 
 
 El cron **Descargar Comprobantes Recibidos** baja la bandeja solo. Del día 1 al 10 de cada mes pide los últimos 365 días, para los CFE que llegan tarde a Proinfo. Desde el día 11 pide solo el mes en curso. Lo que ya estaba no se duplica.
 
-Al crear la factura desde un CFE recibido, el impuesto de cada línea lo manda el comprobante: exento queda exento, tasa mínima 10%, tasa básica 22% y lo no facturable va sin impuesto, aunque el producto tenga otro impuesto cargado. El impuesto del producto solo se conserva si es de la misma compañía y su tasa coincide con la del comprobante. Si hay más de un impuesto configurado para el mismo tratamiento, o el IVA creado no coincide con el del comprobante, la línea queda en **Procesado con problemas** con el motivo: revisar la factura creada antes de validarla.
+Al crear la factura desde un CFE recibido, el impuesto de cada línea lo manda el comprobante: exento queda exento, tasa mínima 10%, tasa básica 22% y lo no facturable va sin impuesto, aunque el producto tenga otro impuesto cargado. El impuesto del producto solo se conserva si es de la misma compañía y su tasa coincide con la del comprobante. Las retenciones u otros impuestos que no son IVA quedan como están en el producto: no los define el comprobante y no entran en esa comparación de IVA. Si hay más de un impuesto configurado para el mismo tratamiento, o el IVA creado no coincide con el del comprobante, la línea queda en **Procesado con problemas** con el motivo: revisar la factura creada antes de validarla.
 
 ### Enviar
 
