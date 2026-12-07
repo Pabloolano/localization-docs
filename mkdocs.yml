@@ -1,26 +1,29 @@
 site_name: Localizaciones Odoo 19
 site_description: Manuales de las localizaciones Uruguay (CFE/DGI) y Paraguay (SIFEN/DNIT)
-site_author: Proyectasoft
+site_author: Proyecta
 
-copyright: Proyectasoft
+copyright: © 2026 Proyecta
 
 theme:
   name: material
   language: es
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: Roboto
+    code: Roboto Mono
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: indigo
+    - scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: material/weather-night
         name: Modo oscuro
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: indigo
+    - scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: material/weather-sunny
         name: Modo claro
   features:
     - navigation.sections
@@ -34,6 +37,14 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+
+extra:
+  generator: false
+  homepage: https://www.proyectasoft.com/
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.proyectasoft.com/
+      name: Proyecta
 
 plugins:
   - search:

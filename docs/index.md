@@ -1,6 +1,6 @@
 # Localizaciones Odoo 19
 
-Guías de **configuración** y **uso** de las localizaciones fiscales Uruguay y Paraguay, al estilo de la [documentación de usuario de Odoo](https://www.odoo.com/documentation/19.0/).
+Manuales de **configuración** y **uso** de las localizaciones fiscales Uruguay y Paraguay, de [Proyecta](https://www.proyectasoft.com/). Al estilo de la [documentación de usuario de Odoo](https://www.odoo.com/documentation/19.0/).
 
 <div class="grid cards" markdown>
 
