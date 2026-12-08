@@ -5,8 +5,6 @@
 
 Una venta en acopio se factura por adelantado y la mercadería se entrega después, durante el plazo de la orden. El cliente puede cambiar productos: el control no es por cantidad, es por **monto**.
 
-El módulo es `sale_acopio`.
-
 ---
 
 ## Marcar la orden
@@ -84,7 +82,7 @@ Si una misma línea tiene dos impuestos, el facturado neto cuenta esa base una s
 
 Mientras sea acopio, la orden **no queda a facturar**: las líneas no tienen cantidad a facturar y no entra en el filtro **A facturar**. El botón **Crear factura** no se muestra.
 
-Crear la factura desde la orden (o desde el asistente) está bloqueado. **Contabilidad / Administrador** puede crear la factura normal igual: el botón vuelve a aparecer y, en el asistente, hay que marcar **Confirmo facturar esta orden de acopio**. Al publicarla queda vinculada al acopio, aunque la publique un usuario de Contabilidad sin permisos de Ventas. Anticipo por porcentaje o por importe fijo no se ofrece y el servidor lo rechaza.
+Crear la factura desde la orden (o desde el asistente) está bloqueado. **Contabilidad / Administrador** puede crear la factura normal igual: el botón vuelve a aparecer y, en el asistente, hay que marcar **Confirmo facturar esta orden de acopio**. Al publicarla queda vinculada al acopio, aunque la publique un usuario de Contabilidad sin permisos de Ventas. Anticipo por porcentaje o por importe fijo no se ofrece y Odoo no lo deja.
 
 Si se facturan varias órdenes juntas desde la lista, las de acopio **se excluyen**: se facturan las demás y aparece un aviso con las órdenes de acopio que quedaron afuera. Si todas las seleccionadas son de acopio, da error. El pago online tampoco factura una orden de acopio.
 

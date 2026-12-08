@@ -24,7 +24,7 @@ Manuales de **configuración** y **uso** de las localizaciones fiscales Uruguay 
 
     ---
 
-    Analítica, captcha, pagos, estado de cuenta, segunda moneda, extracto Itaú y color de barra.
+    Analítica, captcha, pagos, estado de cuenta, acopio, segunda moneda, extracto Itaú y color de barra.
 
     [Abrir común](comun/index.md)
 
