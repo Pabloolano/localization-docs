@@ -7,7 +7,7 @@ Camino operativo bajo `Contabilidad → Uruguay → Impuestos`:
 | **Liquidación Mensual y Boleto de Pago** | **Camino principal 1376:** liquidadores → DJ → boleto → asientos (diario de impuestos) → candado; **TXT DGI** arma el 2181 |
 | **Tablero del ejercicio** | **Resumen fiscal del año:** una fila por mes (ventas, IVA, excedente, anticipos, OTT, IVA perdido, IVA DC gravada, DC activo/pasivos, IRPF 1146, boleto). El pie suma el ejercicio. Exportar Excel nativo. El mayor por cuenta es el **Balance de comprobación** |
 | **Liquidadores** | Detalle por impuesto; aprobar exige el grupo Aprobador |
-| **Formularios DGI** | Packs **1146 / 1144 / 2183 / 1050** (mismo flujo que la liquidación). **2181** es consulta del TXT ya calculado; no se crea ni se calcula ahí |
+| **Formularios DGI** | Packs **1146 / 1144 / 2183 / 1050** (mismo flujo que la liquidación). **2181** se crea y se calcula ahí, sin cerrar el mes |
 
 Los ítems se muestran según los tildes de **Impuestos UY** en la compañía.
 
@@ -86,20 +86,18 @@ Si faltan aprobar, abre esos formularios; si ya están aprobados, descarga el `.
 
 ## 2181 y 1146
 
-Un camino: el **pack**. El 2181 se arma con **TXT DGI (PADI)** en la liquidación 1376. El 1146 es un pack propio (`Formularios DGI → 1146`) con boleto y asiento en el diario de impuestos, no mezclado con el IVA.
+El **1146** sigue siendo un pack propio (`Formularios DGI → 1146`) con boleto y asiento en el diario de impuestos, no mezclado con el IVA.
 
-`Formularios DGI → 2181` es **consulta** de TXT ya calculados (sin «Nuevo»).
+El **2181** se emite desde `Formularios DGI → 2181` sin cerrar la liquidación ni el resto de los formularios: **Nuevo**, mes y año, **Calcular**. También se puede armar con **TXT DGI (PADI)** en la liquidación 1376. Hay un solo 2181 por compañía y mes: si ya existe, se abre y se vuelve a calcular.
 
 ![Lista de reportes DGI (2181 / 1146)](img/odoo-reportes-dgi.jpg)
 
-Desde el pack:
-
-1. **TXT DGI (PADI)** calcula el formulario del mes.
+1. **Calcular** (desde el formulario o desde **TXT DGI (PADI)** del pack).
 2. Revisá líneas (partner, RUT, importe). **Ver detalle** abre las facturas.
 3. **Aprobar** (grupo Aprobador).
-4. **Exportar TXT** (mismo grupo). El archivo queda en el formulario y en el chatter del pack.
+4. **Exportar TXT** (mismo grupo). El archivo queda en el formulario. Si salió del pack, también queda en el chatter del pack.
 
-Estados: Borrador → Calculado → Aprobado → Exportado. **Volver a Borrador** si hay que recalcular (desde el TXT abierto por el pack).
+Estados: Borrador → Calculado → Aprobado → Exportado. **Volver a Borrador** recalcula. **Cerrar** el 2181 es opcional y no traba el 1376.
 
 ![Formulario 2181: calcular, aprobar y exportar TXT](img/odoo-reporte-2181.jpg)
 
