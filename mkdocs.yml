@@ -94,6 +94,7 @@ nav:
       - Estado de cuenta: comun/estado-cuenta.md
       - Segunda moneda: comun/multimoneda.md
       - Extracto Itaú: comun/extractos.md
+      - Acopio: comun/acopio.md
   - COMEX:
       - comex/index.md
       - Carpetas: comex/carpetas.md

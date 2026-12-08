@@ -46,6 +46,12 @@ Funciones que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Para
 
     Importar el .xls de Itaú Uruguay sin recortar la cabecera.
 
+-   **[Acopio](acopio.md)**
+
+    ---
+
+    Venta facturada por adelantado. El saldo es lo facturado menos lo entregado, en montos.
+
 </div>
 
-COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md).
+COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md). La venta en acopio está en [Acopio](acopio.md).
