@@ -38,7 +38,7 @@ Localización fiscal Uruguay sobre Odoo 19: **CFE** ante DGI, impuestos, diarios
 
     ---
 
-    Liquidación 1376, TXT 2181/1146 y tablero del ejercicio.
+    Liquidación 1376, tablero del ejercicio y TXT 2181 (se emite sin cerrar el mes).
 
 -   **[Diferencia de cambio](diferencia-cambio.md)**
 
