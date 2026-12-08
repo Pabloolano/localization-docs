@@ -17,7 +17,11 @@ La mercadería se entrega después, durante el plazo de la orden. El cliente pue
 6. Revisá el borrador: una línea por tasa (sin producto, cantidad 1, el neto pendiente), la adenda y la OC. Corregí lo que haga falta.
 7. Confirmá la factura. A partir de ahí se entrega y el saldo se controla en la pestaña **Acopio**.
 
-La factura trae la OC de la orden (`ref` y, en Uruguay, el número que viaja al CFE), el plazo de pago y la posición fiscal. La adenda lista cantidad, producto y neto de las líneas, con los importes en el formato de la moneda y del idioma del cliente (en Uruguay, `148.200,00`). Se puede editar mientras la factura está en borrador.
+La factura trae la OC de la orden (`ref` y, en Uruguay, el número que viaja al CFE), el plazo de pago y la posición fiscal. La adenda lista cantidad, producto y neto de las líneas. El importe sale de la moneda de la orden y del idioma del cliente (en pesos uruguayos, `$ 148.200,00`). Se puede editar mientras la factura está en borrador.
+
+Quien emitió el borrador (Ventas con permiso de facturación) puede **cancelarlo**. Al cancelarlo se desvincula solo de la orden.
+
+Si la línea tiene más de un impuesto, la factura de acopio no se genera: hay que dejar un impuesto por línea. Si a un producto le falta la cuenta de ingreso, la orden lo avisa y la factura se rechaza al crearla.
 
 Si esa factura es por la diferencia (ya había otra vinculada), la adenda se titula **Detalle de la orden de compra (total)** y lista igual todas las líneas de la orden.
 
@@ -57,7 +61,7 @@ Si la factura ya se emitió fuera del módulo, se vincula a mano en la pestaña 
 - publicada;
 - mismo cliente (la entidad comercial) y la misma moneda que la orden.
 
-La nota de crédito **resta**. Una factura solo puede estar en una orden de acopio.
+La nota de crédito **resta**. La que se hace revirtiendo una factura de acopio ya vinculada queda vinculada sola a la misma orden. Una factura solo puede estar en una orden de acopio.
 
 Vincular lo hace un usuario de Ventas que también tenga permiso de facturación. **Desvincular** solo lo puede hacer **Contabilidad / Administrador**.
 
