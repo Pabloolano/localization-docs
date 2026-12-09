@@ -37,7 +37,9 @@ Casos típicos: licitaciones del Estado u órdenes de compra con presupuesto del
 Qué implica en Odoo:
 
 - La orden lleva el tilde **Venta en acopio**.
-- La factura **no** lista producto por producto: arma **una línea por tasa y cuenta**, más una **adenda** con el detalle.
+- En la pestaña **Acopio** elegís el **Detalle de la factura** (antes de la primera factura):
+  - **Agrupada por impuesto** (default): una línea por tasa y cuenta, adenda con el detalle.
+  - **Igual a las líneas de la orden**: la factura copia productos, cantidades y textos de la OC (sin la palabra «acopio»). Usalo con clientes del Estado que rechazan líneas genéricas.
 - Cada entrega descuenta del **saldo de acopio** (cantidad entregada × precio de la línea, con o sin IVA según la base).
 - Las líneas de la orden quedan con cantidad a facturar en 0: no entran al filtro **A facturar** ni al pago online.
 
@@ -207,6 +209,17 @@ Ejemplo DIGESA OC 2026-12-OC-04439 (ver §13):
 
 **Quién:** Ventas con facturación; Contabilidad revisa el borrador antes de confirmar.
 
+### 5.0 Detalle de la factura (antes de emitir)
+
+En la pestaña **Acopio**, campo **Detalle de la factura** (editable solo hasta la primera factura de acopio):
+
+| Valor | Cuándo | Qué sale en la factura |
+| --- | --- | --- |
+| **Agrupada por impuesto** | Default; clientes que aceptan líneas genéricas | Una línea por tasa/cuenta; adenda con el detalle de productos |
+| **Igual a las líneas de la orden** | Clientes del Estado (MSP, DIGESA, etc.) que rechazan líneas genéricas | Una línea por producto de la orden (más secciones/notas); adenda corta `OC …` |
+
+Si el impuesto de una línea difiere del de la ficha del producto (ej. Zika al 22 % con cuenta 4106), el borrador avisa: **Revisá la cuenta…** y listá esas líneas antes de confirmar.
+
 ### 5.1 Crear el borrador
 
 1. En la orden confirmada: botón **Crear factura** (barra superior).
@@ -223,13 +236,13 @@ Checklist antes de confirmar:
 
 | # | Qué mirar | Qué tenés que ver |
 | --- | --- | --- |
-| 1 | Líneas | Una por tasa/cuenta, cantidad 1, sin producto |
-| 2 | Adenda / narración | Detalle cantidad · producto · neto; título con la OC |
+| 1 | Líneas | **Agrupada:** una por tasa/cuenta, cant. 1, sin producto. **Igual a las líneas:** una por producto (textos de la OC), sin la palabra «acopio» |
+| 2 | Adenda / narración | **Agrupada:** detalle cantidad · producto · neto. **Igual a las líneas:** solo `OC {número}` (editable) |
 | 3 | Orden de compra / ref | El número de OC |
 | 4 | Plazo y vencimiento | Los de la orden |
 | 5 | Totales | Bases, IVA, redondeo de efectivo, total = OC (± centésimos) |
 | 6 | Aviso amarillo | Recuerda que al confirmar se firma el CFE 🇺🇾 |
-| 7 | **Cuenta si el IVA de la línea ≠ ficha (obligatorio)** | Si cambiaste el impuesto en la línea (ej. Zika a 22 %) y la ficha tiene cuenta de otra tasa (4106), **corregí la cuenta a 4105** y el nombre de la línea (ej. `… – Zika`, máx. 79 caracteres NomItem) **antes** de confirmar |
+| 7 | **Cuenta si el IVA de la línea ≠ ficha (obligatorio)** | Si cambiaste el impuesto en la línea (ej. Zika a 22 %) y la ficha tiene cuenta de otra tasa (4106), **corregí la cuenta a 4105** **antes** de confirmar. En modo líneas el aviso lista esas líneas |
 
 ![Factura de acopio registrada (ejemplo ensayo)](img/acopio/05-factura-acopio.png)
 
