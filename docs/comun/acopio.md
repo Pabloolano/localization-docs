@@ -1,6 +1,6 @@
 # Ventas en acopio
 
-Guía operativa para **Ventas**, **Depósito** y **Contabilidad**. Módulo `sale_acopio` (localization-common). Ejemplo de pantallas: orden **S00382**, OC **2026-12-OC-04439** (DIGESA).
+Guía operativa para **Ventas**, **Depósito** y **Contabilidad**. Ejemplo de pantallas: orden **S00382**, OC **2026-12-OC-04439** (DIGESA).
 
 !!! note "Quién usa este manual"
     Ventas arma la orden y la factura de acopio. Depósito entrega con el tipo **Entregas acopio** y, si corresponde, emite el e-Remito. Contabilidad revisa el borrador fiscal, vinculaciones y cierre. **Proyectasoft** configura una sola vez el tipo de operación, el almacén y los plazos.
@@ -67,7 +67,7 @@ Reinicio del servicio Odoo: lo hace **Proyectasoft** (infra / quien opera el ser
 ### 3.1 Instalar el módulo
 
 1. Andá a **Aplicaciones**.
-2. Buscá `sale_acopio` / **Venta en acopio**.
+2. Buscá **Venta en acopio**.
 3. Instalá. Si falta el menú o los campos nuevos, Proyectasoft reinicia el servicio Odoo.
 
 ### 3.2 Tipo de operación «Entregas acopio» + e-Remito 🇺🇾 Uruguay
