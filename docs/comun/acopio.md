@@ -404,8 +404,8 @@ Las órdenes de acopio **se excluyen**. Si mezclás selección, las de acopio no
 | *El entregado valorizado supera lo facturado en acopio.* | Estado **Excedido** | Parar; Contabilidad |
 | *Factura de acopio de … Al confirmar se firma el CFE…* | Borrador de factura | Revisar antes de confirmar |
 | *Para emitir la factura de acopio hace falta un usuario de Ventas con permiso de facturación.* | Sin grupo | Pedir permiso |
-| *No hay monto nuevo para facturar. Las diferencias entre tasas…* | Cambio de producto / sin ampliación | No facturar; Contabilidad resuelve el desglose |
-| *Hay diferencias entre tasas… el pendiente por tasa supera el monto nuevo…* | Combos por tasa > neto nuevo | Parar; Contabilidad define |
+| *No hay monto nuevo para facturar. Las diferencias entre tasas…* | Cambio de producto / sin ampliación (neto de la orden igual) | No facturar; Contabilidad resuelve el desglose |
+| *Hay diferencias entre tasas… el pendiente por tasa supera el monto nuevo…* | Misma orden con **ampliación y cambio entre tasas**: las combinaciones positivas suman más que el pendiente total neto | Parar a propósito; no se arma factura automática. Lo define **Contabilidad** |
 | *No hay saldo pendiente de facturar en acopio.* | Sin combos positivos | Nada que facturar / ampliar OC |
 | *La factura de acopio no admite líneas con más de un impuesto…* | Línea con varios taxes | Dejar un impuesto por línea |
 | *El producto X no tiene cuenta de ingreso.* | Al crear factura | Cargar cuenta en el producto |
