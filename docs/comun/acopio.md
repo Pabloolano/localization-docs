@@ -1,9 +1,27 @@
 # Ventas en acopio
 
-Guía operativa para **Ventas**, **Depósito** y **Contabilidad**. Módulo `sale_acopio` (localization-common). Pantallas tomadas de la copia de ensayo `bioquim_081226` (orden **S00382**, OC **2026-12-OC-04439**).
+Guía operativa para **Ventas**, **Depósito** y **Contabilidad**. Módulo `sale_acopio` (localization-common). Ejemplo de pantallas: orden **S00382**, OC **2026-12-OC-04439** (DIGESA).
 
 !!! note "Quién usa este manual"
-    Ventas arma la orden y la factura de acopio. Depósito entrega con el tipo **Entregas acopio** y, si corresponde, emite el e-Remito. Contabilidad revisa el borrador fiscal y resuelve notas de crédito, vinculaciones y cierre. Administrador configura una sola vez el tipo de operación, el almacén y los plazos.
+    Ventas arma la orden y la factura de acopio. Depósito entrega con el tipo **Entregas acopio** y, si corresponde, emite el e-Remito. Contabilidad revisa el borrador fiscal, vinculaciones y cierre. **Proyectasoft** configura una sola vez el tipo de operación, el almacén y los plazos.
+
+🇺🇾 Algunos clientes del Estado (como DIGESA) no aceptan notas de crédito: confirmá con Contabilidad antes de emitir una.
+
+---
+
+## Glosario
+
+| Término | Qué es |
+| --- | --- |
+| **CFE** 🇺🇾 | Comprobante Fiscal Electrónico (factura, e-Remito, etc.) |
+| **CAE** 🇺🇾 | Constancia de Autorización de Emisión asociada al CFE |
+| **Proinfo** 🇺🇾 | Prestador / WS que firma y comunica el CFE con DGI |
+| **DGI** 🇺🇾 | Dirección General Impositiva |
+| **FERECCompraID** 🇺🇾 | Número de OC del cliente que viaja en el CFE |
+| **NomItem** 🇺🇾 | Texto de la línea en el CFE (límite típico 79 caracteres) |
+| **FEFO** | First Expired, First Out: reserva priorizando vencimiento |
+| **Redondeo de efectivo** | Ajuste de centésimos en la factura para cerrar el total |
+| **Backorder** | Entrega pendiente que queda al validar solo una parte |
 
 ---
 
@@ -14,7 +32,7 @@ Guía operativa para **Ventas**, **Depósito** y **Contabilidad**. Módulo `sale
 !!! note "En una frase"
     Se factura **todo por adelantado**, se entrega **en partes**, el control es por **montos** (facturado contra entregado valorizado) y se pueden **cambiar productos** sin rehacer la factura.
 
-Casos típicos: licitaciones del Estado u órdenes de compra con presupuesto del año que pagan antes de retirar. El cliente paga la OC completa; Bioquim va entregando kits cuando hay stock y vencimiento útil.
+Casos típicos: licitaciones del Estado u órdenes de compra con presupuesto del año que pagan antes de retirar. El cliente paga la OC completa; se va entregando cuando hay stock y vencimiento útil.
 
 Qué implica en Odoo:
 
@@ -27,7 +45,7 @@ Qué implica en Odoo:
 
 ## 2. Quién hace qué y con qué permisos
 
-**Quién:** Administrador (asignar grupos).
+**Quién:** Contabilidad / Administrador (asignar grupos del cliente).
 
 | Rol | Grupos habituales | Qué hace |
 | --- | --- | --- |
@@ -42,7 +60,7 @@ Sin permiso de facturación no sale el borrador de acopio. Sin Contabilidad / Ad
 
 ## 3. Configuración inicial
 
-**Quién:** **Proyectasoft (Administrador)**. Lo hace una sola vez por compañía / almacén. Ventas y Depósito no tocan esta sección.
+**Quién:** **Proyectasoft**. Lo hace una sola vez por compañía / almacén. Ventas y Depósito no tocan esta sección.
 
 Reinicio del servicio Odoo: lo hace **Proyectasoft** (infra / quien opera el servidor). Después de instalar el módulo, si el menú o el tipo de operación no aparecen, pedí el reinicio; no lo hace el usuario de Ventas.
 
@@ -56,21 +74,21 @@ Reinicio del servicio Odoo: lo hace **Proyectasoft** (infra / quien opera el ser
 
 **Inventario → Configuración → Tipos de operación → Nuevo.**
 
-Copiá los valores fiscales y de ubicación del tipo **Remitos Electrónicos** de la compañía (ensayo Bioquim):
+Copiá los valores fiscales y de ubicación del tipo **Remitos Electrónicos** de la compañía:
 
-| Campo | Valor (Bioquim / Remitos Electrónicos) |
+| Campo | Valor (ejemplo Remitos Electrónicos) |
 | --- | --- |
 | Nombre | **Entregas acopio** |
 | Tipo de operación | **Entrega** (salida) |
-| Almacén | **BIOQUIM** |
+| Almacén | el de la compañía |
 | Método de reservación | **Manual** |
 | Prefijo de secuencia | `ACOPIO` (queda `ACOPIO/OUT/…`) |
-| Ubicación de origen | **Bioquim/Productos habilitados** |
+| Ubicación de origen | la misma que Remitos Electrónicos (ej. productos habilitados) |
 | Ubicación de destino | **Customers** |
-| Tipo de devolución | el retorno de Remitos Electrónicos (en ensayo: **BIOQUIM: Anulación Remitos Electrónicos**; si preferís el IN estándar: **BIOQUIM: Recepciones**) |
+| Tipo de devolución | el retorno de Remitos Electrónicos (o el IN estándar de la compañía) |
 | Utiliza Facturación electrónica | **Sí** |
-| Sucursal | **Sucursal por defecto** |
-| Punto de emisión | **Punto de emision por defecto** |
+| Sucursal | la misma que Remitos Electrónicos (ej. Sucursal por defecto) |
+| Punto de emisión | el mismo que Remitos Electrónicos (ej. Punto de emision por defecto) |
 
 ![Tipo Entregas acopio: reserva Manual y CFE activo](img/acopio/06-tipo-operacion-acopio.png)
 
@@ -79,6 +97,7 @@ Copiá los valores fiscales y de ubicación del tipo **Remitos Electrónicos** d
     Dejá **Entregas acopio** con reserva **Manual** y activá **Utiliza Facturación electrónica** + la misma sucursal/punto que Remitos Electrónicos.  
     El comprobante es CFE tipo **181** (e-Remito). Se firma **después** de validar la entrega, con el botón **Emitir Comprobante** (no al validar).  
     En local con FE neutralizada el botón aparece pero la emisión se bloquea (esperado). En producción, con FE activa, ese es el camino.
+
 ### 3.3 Asignarlo en el almacén
 
 1. **Inventario → Configuración → Almacenes** → abrí el almacén.
@@ -86,7 +105,7 @@ Copiá los valores fiscales y de ubicación del tipo **Remitos Electrónicos** d
 3. En el bloque **Acopio**, campo **Tipo de operación acopio** → **Entregas acopio**.
 4. Guardá.
 
-![Almacén BIOQUIM con Tipo de operación acopio](img/acopio/07-almacen-acopio.png)
+![Almacén con Tipo de operación acopio](img/acopio/07-almacen-acopio.png)
 
 Al confirmar una orden de acopio, la entrega nace con ese tipo: **sin** reserva automática. El planificador tampoco reserva. Solo **Comprobar disponibilidad** reserva (FEFO con la fecha real del remito).
 
@@ -95,6 +114,7 @@ Al confirmar una orden de acopio, la entrega nace con ese tipo: **sin** reserva 
 **Contabilidad → Configuración → Plazos de pago.**
 
 Abrí el plazo que usás con el Estado (ej. **60 días**). Tiene que tener el **código DGI** cargado (ej. `2`). Sin eso el CFE sale mal.
+
 ![Plazo 60 días](img/acopio/11-plazo-pago.png)
 
 ### 3.5 Productos
@@ -106,10 +126,10 @@ En cada ficha (**Inventario / Ventas → Productos**):
 | Tipo | Bienes |
 | Puede ser almacenado / rastreo | **Sí**, seguimiento **por lote** |
 | Impuesto de venta | IVA 22 % o 10 % según el producto |
-| Cuenta de ingreso (pestaña Contabilidad) | En Bioquim: **4105** (22 %) o **4106** (10 %), en la ficha del producto |
+| Cuenta de ingreso (pestaña Contabilidad) | En la ficha del producto (ej. **4105** para 22 %, **4106** para 10 %) |
 | Precio de lista | neto OC ÷ kits, 2 decimales (orientativo; en la orden va el de la OC) |
 
-![Cuenta de ingreso en la ficha (ejemplo Zika → 4106)](img/acopio/10-producto-impuesto-cuenta.png)
+![Cuenta de ingreso en la ficha](img/acopio/10-producto-impuesto-cuenta.png)
 
 !!! warning "IVA distinto en la cotización"
     Si la OC pide otra tasa que la de la ficha, **no cambies el producto**. Cambiá el impuesto **en la línea de la orden** antes de confirmar. Si igual la cuenta de la ficha no coincide con la tasa de la línea, Contabilidad corrige la cuenta en el **borrador** de la factura (ver §5).
@@ -146,7 +166,8 @@ Se puede completar después: código interno, marca, proveedor, costo, categorí
 4. **Plazo de pago:** el de la OC, con código DGI 🇺🇾.
 5. **Fecha de compromiso:** la de la OC.
 6. Líneas: productos y **precios de la OC** (precio por kit, 2 decimales).
-![Orden S00382: Venta en acopio y estado Con saldo](img/acopio/01-orden-cabecera.png)
+
+![Orden: Venta en acopio y estado Con saldo](img/acopio/01-orden-cabecera.png)
 
 ![Líneas con precios de la OC](img/acopio/02-orden-lineas.png)
 
@@ -177,7 +198,9 @@ Ejemplo DIGESA OC 2026-12-OC-04439 (ver §13):
 | IVA 22 % | 963.023,53 | 963.023,55 |
 | IVA 10 % | 204.399,98 | 204.400,00 |
 
-En la factura, con IVA y **redondeo de efectivo** (−0,03 en el ensayo), el total final es **1.399.728,70**.
+!!! note "Total de la OC (ejemplo DIGESA)"
+    Con IVA y **redondeo de efectivo** (−0,03 en el ensayo), el total final de la factura es **1.399.728,70**.
+
 ---
 
 ## 5. Emitir la factura de acopio
@@ -205,18 +228,20 @@ Checklist antes de confirmar:
 | 3 | Orden de compra / ref | El número de OC |
 | 4 | Plazo y vencimiento | Los de la orden |
 | 5 | Totales | Bases, IVA, redondeo de efectivo, total = OC (± centésimos) |
-| 6 | Aviso amarillo | Recuerda que al confirmar se firma el CFE |
+| 6 | Aviso amarillo | Recuerda que al confirmar se firma el CFE 🇺🇾 |
 | 7 | **Cuenta si el IVA de la línea ≠ ficha (obligatorio)** | Si cambiaste el impuesto en la línea (ej. Zika a 22 %) y la ficha tiene cuenta de otra tasa (4106), **corregí la cuenta a 4105** y el nombre de la línea (ej. `… – Zika`, máx. 79 caracteres NomItem) **antes** de confirmar |
 
 ![Factura de acopio registrada (ejemplo ensayo)](img/acopio/05-factura-acopio.png)
 
 ![Líneas por tasa y cuenta + adenda](img/acopio/05b-factura-lineas.png)
 
-!!! warning "Clientes del Estado (sin NC)"
-    Si el cliente **no acepta notas de crédito**, antes de confirmar mandale una **vista previa del borrador** (PDF / Vista previa) para que valide totales, OC y adenda. Recién con su OK confirmás.
+!!! tip "Vista previa antes de firmar"
+    Antes de confirmar, mandale al cliente una **vista previa del borrador** (PDF / Vista previa) para que valide totales, OC y adenda. Recién con su OK confirmás.
 
 !!! danger "Confirmar = firmar el CFE 🇺🇾"
-    Al confirmar la factura se firma el comprobante electrónico y **no se puede modificar**. El Estado, en este tipo de operaciones, **no acepta notas de crédito** como camino habitual de corrección. Revisá todo en borrador. Si ya confirmaste mal, hablá con Contabilidad antes de tocar nada.
+    Al confirmar la factura se firma el comprobante electrónico y **no se puede modificar**. Revisá todo en borrador. Si ya confirmaste mal, hablá con Contabilidad antes de tocar nada.
+
+🇺🇾 Algunos clientes del Estado (como DIGESA) no aceptan notas de crédito: confirmá con Contabilidad antes de emitir una.
 
 ### 5.3 Después de confirmar
 
@@ -239,11 +264,13 @@ Dónde se ve el estado:
 Si **Proinfo** o **DGI** rechazan:
 
 1. Leé el mensaje de rechazo (chatter o estado CFE).
-2. **No** inventes una nota de crédito “para corregir” si el cliente es del Estado y no las acepta.
+2. No improvises correcciones fiscales sin Contabilidad.
 3. Avisá a **Contabilidad** y a **Proyectasoft** (soporte CFE) con el número de comprobante, la OC y el texto del error.
 4. Corregí solo lo que indiquen (datos del partner, OC, adenda en un nuevo borrador si aún no firmó, etc.).
 
-Si todavía está en **borrador** y el cliente es del Estado: mandá la vista previa, esperá OK, recién entonces confirmás (ver §5.2).
+🇺🇾 Algunos clientes del Estado (como DIGESA) no aceptan notas de crédito: confirmá con Contabilidad antes de emitir una.
+
+Si todavía está en **borrador**: mandá la vista previa, esperá OK, recién entonces confirmás (ver §5.2).
 
 ---
 
@@ -333,7 +360,7 @@ Abrí la orden → pestaña **Acopio**.
 | **Factura de acopio en borrador** | Badge amarillo | Revisar y confirmar (o cancelar el borrador) |
 | **Con saldo** | Badge azul/verdeagua | Seguir entregando |
 | **Agotado** | Badge verde | Entregas cubiertas; cerrar si no queda pendiente |
-| **Excedido** | Badge rojo + alerta | Parar entregas; Contabilidad revisa montos / NC / ampliación |
+| **Excedido** | Badge rojo + alerta | Parar entregas; Contabilidad revisa montos / ampliación |
 
 ---
 
@@ -345,9 +372,11 @@ Abrí la orden → pestaña **Acopio**.
 
 **Ventas con facturación.** En la factura en borrador → **Cancelar**. Se desvincula sola de la orden.
 
-### Nota de crédito de una factura de acopio
+### Nota de crédito de una factura de acopio 🇺🇾
 
-**Contabilidad.** Al revertir una factura de acopio ya vinculada, la NC queda vinculada sola. En borrador no mueve el saldo; al confirmar, resta. Coordiná con el cliente: en licitaciones del Estado la NC suele no ser aceptada.
+**Contabilidad.** Al revertir una factura de acopio ya vinculada, la NC queda vinculada sola. En borrador no mueve el saldo; al confirmar, resta.
+
+🇺🇾 Algunos clientes del Estado (como DIGESA) no aceptan notas de crédito: confirmá con Contabilidad antes de emitir una.
 
 ### Ampliación de la OC
 
@@ -402,7 +431,7 @@ Las órdenes de acopio **se excluyen**. Si mezclás selección, las de acopio no
 | *Hay líneas agregadas después de confirmar con precio sin editar, o con precio ≤ 1…* | Línea nueva sin precio de OC | Editar precio unitario |
 | Texto de cuentas faltantes (`acopio_account_warning`) | Producto sin cuenta de ingreso | Completar cuenta en la ficha |
 | *El entregado valorizado supera lo facturado en acopio.* | Estado **Excedido** | Parar; Contabilidad |
-| *Factura de acopio de … Al confirmar se firma el CFE…* | Borrador de factura | Revisar antes de confirmar |
+| *Factura de acopio de … Al confirmar se firma el CFE…* 🇺🇾 | Borrador de factura | Revisar antes de confirmar |
 | *Para emitir la factura de acopio hace falta un usuario de Ventas con permiso de facturación.* | Sin grupo | Pedir permiso |
 | *No hay monto nuevo para facturar. Las diferencias entre tasas…* | Cambio de producto / sin ampliación (neto de la orden igual) | No facturar; Contabilidad resuelve el desglose |
 | *Hay diferencias entre tasas… el pendiente por tasa supera el monto nuevo…* | Misma orden con **ampliación y cambio entre tasas**: las combinaciones positivas suman más que el pendiente total neto | Parar a propósito; no se arma factura automática. Lo define **Contabilidad** |
@@ -435,7 +464,7 @@ Las órdenes de acopio **se excluyen**. Si mezclás selección, las de acopio no
 
 ### Falta la cuenta de ingreso
 
-La orden avisa; al crear la factura de acopio falla. Cargá **4105/4106** (u otra según compañía) en la ficha del producto, pestaña Contabilidad.
+La orden avisa; al crear la factura de acopio falla. Cargá la cuenta de ingreso en la ficha del producto, pestaña Contabilidad.
 
 ### El total no coincide con la OC por centésimos
 
@@ -445,7 +474,7 @@ Normal: precio kit a 2 decimales × cantidad ≠ neto OC exacto; más redondeo d
 
 ## 13. Anexo — Ejemplo DIGESA OC 2026-12-OC-04439
 
-Ensayo en `bioquim_081226`, orden **S00382**, factura id **2088**.
+Ejemplo de ensayo: orden **S00382**, factura vinculada con total **1.399.728,70**.
 
 ### Totales de factura
 
@@ -468,6 +497,6 @@ Ensayo en `bioquim_081226`, orden **S00382**, factura id **2088**.
 | Tras agregar Anti-Hanta IgM ×1 @ 18.816 | sin entrega aún; queda en `ACOPIO/OUT/00003` | sin cambio de saldo | — | — |
 | Tras `ACOPIO/OUT/00002` (Parvo M×1) | **51.200** | **1.116.223,55** | **153.200,00** | 963.023,55 |
 
-Remitos: `ACOPIO/OUT/00001` y `00002` hechos; **`ACOPIO/OUT/00003` pendiente** (incluye Anti-Hanta IgM ×1 @ 18.816 para la próxima entrega). Tipo: **Entregas acopio** (Manual + CFE).
+Remitos: `ACOPIO/OUT/00001` y `00002` hechos; **`ACOPIO/OUT/00003` pendiente** (incluye Anti-Hanta IgM ×1 @ 18.816 para la próxima entrega). Tipo: **Entregas acopio** (Manual + CFE 🇺🇾).
 
 Zika: IVA de línea 22 % con cuenta de ficha 4106 → en el borrador se corrigió cuenta a **4105** y el nombre de línea a «… – Zika» antes de confirmar.
