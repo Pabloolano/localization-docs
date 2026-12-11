@@ -55,7 +55,28 @@ Datos que necesitás:
 - **URL del MCP:** `https://<tu-odoo>/proyecta/mcp`
 - **Autenticación:** header `Authorization: Bearer <tu-key>`
 
-En clientes con soporte MCP / “conectores personalizados”, cargá esa URL y la key como Bearer. El detalle del JSON de config depende del producto (Claude Desktop, Cursor, etc.); lo estable es siempre la URL y el Bearer.
+En clientes con soporte MCP / “conectores personalizados”, cargá esa URL y la key como Bearer. El detalle del JSON de config depende del producto (Claude Desktop local, Cursor, etc.); lo estable es siempre la URL y el Bearer.
+
+### Claude.ai / Claude Desktop (conector remoto)
+
+Claude habla con el servidor **desde la nube de Anthropic**, no desde tu PC. La URL tiene que ser pública por **HTTPS en el puerto 443** (sin `:8074`, sin VPN, sin red solo interna).
+
+Camino recomendado (OAuth apagado en Odoo):
+
+1. En Claude: **Customize → Connectors → Add custom connector**.
+2. Pegá la URL exacta: `https://…/proyecta/mcp` (sin barra final).
+3. En **Sign-in method** elegí **API key** (no dejes que quede en OAuth si OAuth está apagado en Odoo).
+4. Pegá la key y enviála como **Authorization: Bearer**.
+5. Probá “¿quién soy?”.
+
+Si Claude muestra “Couldn't reach” o falla el handshake: DNS público a IP routable, sin redirect a otro host, sin WAF que bloquee a Anthropic, y URL sin puerto raro.
+
+### Si preferís OAuth (opcional)
+
+1. En Odoo: **Asistente IA → Ajustes** → **OAuth habilitado** y, si Claude se registra solo, **registro dinámico**.
+2. `web.base.url` en `https://…` y proxy con `proxy_mode` (si no, el discovery sale en `http` y Claude corta).
+3. Redirect de Claude: `https://claude.ai/api/mcp/auth_callback`.
+4. En Claude elegí sign-in **OAuth** (DCR o CIMD).
 
 !!! warning "HTTPS"
     En producción la URL tiene que ser `https`. Si el cliente de IA se queja del discovery OAuth o de redirecciones en `http`, revisá con quien administre el servidor que `web.base.url` esté en `https://…` y que el proxy pase el esquema correctamente (`proxy_mode`).
@@ -80,7 +101,7 @@ Las herramientas se activan o apagan en **Asistente IA → Herramientas** (Admin
 | Herramienta | Uso |
 | --- | --- |
 | `buscar_cliente` | Por nombre, documento, email o teléfono |
-| `alta_cliente` | Alta con documento válido del país de la compañía; pide confirmación si hay parecidos. En Paraguay: `es_empresa` opcional (si falta, usa el padrón o queda persona) |
+| `alta_cliente` | Alta con documento válido del país de la compañía; pide confirmación si hay parecidos. Ver reglas UY/PY abajo |
 | `buscar_producto` | Nombre, referencia o código de barras (sin costo) |
 | `consultar_stock` | Disponible y previsto por almacén |
 | `consultar_precio` | Precio de lista del cliente (no el costo) |
@@ -92,9 +113,32 @@ Las herramientas se activan o apagan en **Asistente IA → Herramientas** (Admin
 | Herramienta | Uso |
 | --- | --- |
 | `estado_factura` | Por número; opcional con líneas |
-| `crear_factura_borrador` | Cliente o proveedor en borrador; **no publica** ni genera CFE/SIFEN. Proveedor Paraguay: número `001-001-0000001`, `timbrado` y `tipo_documento` |
+| `crear_factura_borrador` | Cliente o proveedor en borrador; **no publica** ni genera CFE/SIFEN. Parámetros extras solo según el país de la key |
 
 Todo lo creado queda marcado para revisión humana (borrador / “Creado por IA” según la configuración del módulo).
+
+### Uruguay (puente)
+
+- Documento: RUT/CI según la localización.
+- La factura de proveedor no agrega `timbrado` / `tipo_documento` / `cdc`.
+
+### Paraguay (puente)
+
+**Alta de contacto (`alta_cliente`):**
+
+- Descripción del documento: RUC con guion (`8056621-9`); CI sin guion.
+- Con guion o con 9 dígitos: se trata como RUC (valida dígito verificador).
+- Sin guion y ≤ 8 dígitos: si pasa el DV de RUC → error de ambigüedad (mandalo con guion o `tipo='ruc'`; si es CI, `tipo='ci'`). Si no pasa el DV → CI.
+- Parámetro opcional `tipo` (`ruc` \| `ci`): manda sobre la heurística.
+- `es_empresa` opcional; si falta, usa el padrón o queda persona. Aviso de “persona” solo si el padrón no devolvió datos.
+
+**Factura de proveedor:**
+
+- Solo comprobantes en **papel** con timbrado. Si el comprobante tiene CDC (44 dígitos, factura electrónica o KuDE), **no** la cargues por acá: entra por **DE recibidos**.
+- Obligatorios: número `001-001-0000001`, `timbrado` (exactamente 8 dígitos, se ignoran puntos/guiones) y `tipo_documento`.
+- `tipo_documento`: `invoice`, `debit_note` y `sales_receipt` → factura de proveedor; `credit_note` → nota de crédito de proveedor (resta deuda).
+- Parámetro opcional `cdc`: si viene, la herramienta **no crea** nada y deriva a DE recibidos.
+- En una key de otro país, `timbrado` / `tipo_documento` / `cdc` no aparecen en la herramienta; si los mandás, la llamada se rechaza.
 
 ---
 
@@ -107,6 +151,8 @@ Todo lo creado queda marcado para revisión humana (borrador / “Creado por IA�
 | **Reglas** | Instrucciones que ve el asistente |
 | **Clientes OAuth** / **Tokens OAuth** | Solo si encendés OAuth |
 | **Auditoría** | Llamadas, errores y tiempos |
+
+**Origins permitidos:** lista separada por comas. Si el request trae header `Origin` y no está en la lista (o la lista está vacía), se rechaza. Las llamadas sin `Origin` (típico del conector remoto de Claude) siguen. No hace falta cargar `https://claude.ai` salvo que veas 403 por Origin en auditoría.
 
 ---
 
@@ -121,7 +167,7 @@ Para probar con un cliente que hable OAuth/PKCE:
 3. El usuario inicia sesión en Odoo, elige alcance y compañía, y autoriza.
 4. Podés revocar tokens en **Tokens OAuth**.
 
-Con OAuth apagado, las rutas `/.well-known/oauth-*` y `/proyecta/oauth/*` no se publican.
+Con OAuth apagado, las rutas `/.well-known/oauth-*` y `/proyecta/oauth/*` no se publican. Si Claude quedó en modo OAuth y Odoo tiene OAuth apagado, el discovery da 404: cambiá el conector a **API key** o encendé OAuth.
 
 ---
 
@@ -130,7 +176,8 @@ Con OAuth apagado, las rutas `/.well-known/oauth-*` y `/proyecta/oauth/*` no se 
 1. Usuario con grupo **Usuario IA** (+ Ventas/Facturación si aplica).
 2. Módulos Ventas/Facturas del asistente instalados si vas a probar esos flujos; puente UY o PY si la compañía es de ese país.
 3. Key creada, copiada y asociada a la compañía correcta (define el país fiscal).
-4. Cliente de IA apuntando a `https://…/proyecta/mcp` con Bearer.
-5. Probar: “¿quién soy?” → buscar un cliente → consultar un precio o estado.
-6. Revisar en Odoo el borrador (pedido/factura/contacto) y la **Auditoría**.
-7. Revocar la key al terminar la prueba si no sigue en uso.
+4. URL pública `https://…/proyecta/mcp` (puerto 443) y Bearer / API key en el cliente.
+5. En Claude: sign-in **API key** + Bearer, salvo que hayas encendido OAuth a propósito.
+6. Probar: “¿quién soy?” → buscar un cliente → consultar un precio o estado.
+7. Revisar en Odoo el borrador (pedido/factura/contacto) y la **Auditoría**.
+8. Revocar la key al terminar la prueba si no sigue en uso.
