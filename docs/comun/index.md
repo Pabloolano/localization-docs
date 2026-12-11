@@ -52,6 +52,12 @@ Funciones que no son CFE ni SIFEN. Sirven en cualquier compañía (Uruguay, Para
 
     Venta facturada por adelantado. El saldo es lo facturado menos lo entregado, en montos.
 
+-   **[Asistente IA](asistente-ia.md)**
+
+    ---
+
+    Conectar un cliente MCP a Odoo con keys. Consultas y borradores; no publica ni emite CFE.
+
 </div>
 
 COMEX tiene [sección propia](../comex/index.md). El checkout Handy está en [Pago en la tienda](../uruguay/pagos-web.md). La venta en acopio está en [Acopio](acopio.md).
