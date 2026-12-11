@@ -14,8 +14,12 @@ Conectá un cliente de IA (Claude, Cursor u otro con MCP) a Odoo. El asistente c
 | **Asistente IA** | App, keys, auditoría, reglas y herramientas base |
 | **Asistente IA — Ventas** | Clientes, productos, stock, precios y pedidos |
 | **Asistente IA — Facturas** | Estado de factura y borradores de factura |
+| **Asistente IA — Uruguay** | RUT/CI y consulta DGI (si el módulo de consulta está instalado) |
+| **Asistente IA — Paraguay** | RUC/CI, padrón TuRUC y facturas de proveedor recibidas |
 
 Sin Ventas/Facturas el núcleo sigue activo (`quien_soy`, adjuntos, alias de mail).
+
+Los puentes de país se instalan solos si están las localizaciones. El país lo define la **compañía fiscal de la key** (no un parámetro de la llamada). En una base uruguaya o paraguaya sin el puente correspondiente, el alta de contacto y la factura de proveedor avisan el módulo que falta.
 
 ---
 
@@ -75,8 +79,8 @@ Las herramientas se activan o apagan en **Asistente IA → Herramientas** (Admin
 
 | Herramienta | Uso |
 | --- | --- |
-| `buscar_cliente` | Por nombre, RUT/CI, email o teléfono |
-| `alta_cliente` | Alta con documento válido; pide confirmación si hay parecidos |
+| `buscar_cliente` | Por nombre, documento, email o teléfono |
+| `alta_cliente` | Alta con documento válido del país de la compañía; pide confirmación si hay parecidos. En Paraguay: `es_empresa` opcional (si falta, usa el padrón o queda persona) |
 | `buscar_producto` | Nombre, referencia o código de barras (sin costo) |
 | `consultar_stock` | Disponible y previsto por almacén |
 | `consultar_precio` | Precio de lista del cliente (no el costo) |
@@ -88,7 +92,7 @@ Las herramientas se activan o apagan en **Asistente IA → Herramientas** (Admin
 | Herramienta | Uso |
 | --- | --- |
 | `estado_factura` | Por número; opcional con líneas |
-| `crear_factura_borrador` | Cliente o proveedor en borrador; **no publica** ni genera CFE |
+| `crear_factura_borrador` | Cliente o proveedor en borrador; **no publica** ni genera CFE/SIFEN. Proveedor Paraguay: número `001-001-0000001`, `timbrado` y `tipo_documento` |
 
 Todo lo creado queda marcado para revisión humana (borrador / “Creado por IA” según la configuración del módulo).
 
@@ -124,8 +128,8 @@ Con OAuth apagado, las rutas `/.well-known/oauth-*` y `/proyecta/oauth/*` no se 
 ## 8. Checklist rápido para el cliente de prueba
 
 1. Usuario con grupo **Usuario IA** (+ Ventas/Facturación si aplica).
-2. Módulos Ventas/Facturas del asistente instalados si vas a probar esos flujos.
-3. Key creada, copiada y asociada a la compañía correcta.
+2. Módulos Ventas/Facturas del asistente instalados si vas a probar esos flujos; puente UY o PY si la compañía es de ese país.
+3. Key creada, copiada y asociada a la compañía correcta (define el país fiscal).
 4. Cliente de IA apuntando a `https://…/proyecta/mcp` con Bearer.
 5. Probar: “¿quién soy?” → buscar un cliente → consultar un precio o estado.
 6. Revisar en Odoo el borrador (pedido/factura/contacto) y la **Auditoría**.
