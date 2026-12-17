@@ -41,7 +41,7 @@ El estilo (Light, Bubble, Striped, etc.) es el de **Ajustes → Ajustes generale
 
 Los comprobantes **recibidos** (bandeja) siguen usando el PDF del proveedor: es el comprobante del emisor, no una factura nuestra.
 
-El cron **Descargar Comprobantes Recibidos** baja la bandeja solo. Del día 1 al 10 de cada mes pide los últimos 365 días, para los CFE que llegan tarde a Proinfo. Desde el día 11 pide solo el mes en curso. Lo que ya estaba no se duplica.
+El cron **Descargar Comprobantes Recibidos** baja la bandeja solo. Pide los **últimos 45 días** hasta hoy (incluye el mes anterior el día 1). La fecha hasta se calcula al crear el lote, no al arrancar el servidor. Lo que ya estaba no se duplica. A mano, el formulario sigue proponiendo desde el día 1 del mes hasta hoy.
 
 Al crear la factura desde un CFE recibido, el impuesto de cada línea lo manda el comprobante: exento queda exento, tasa mínima 10%, tasa básica 22% y lo no facturable va sin impuesto, aunque el producto tenga otro impuesto cargado. El impuesto del producto solo se conserva si es de la misma compañía y su tasa coincide con la del comprobante. Las retenciones u otros impuestos que no son IVA quedan como están en el producto: no los define el comprobante y no entran en esa comparación de IVA. Si hay más de un impuesto configurado para el mismo tratamiento, o el IVA creado no coincide con el del comprobante, la línea queda en **Procesado con problemas** y en la factura se arma una actividad **Por hacer** con el motivo: revisar los impuestos antes de validarla.
 
@@ -56,6 +56,8 @@ Botón **Enviar** (asistente nativo `account.move.send`). Usá una **plantilla d
 En el pedido, **Orden de compra** del cliente pasa a la factura y al XML CFE.
 
 **Aplicar redondeo** aparece si en `Ajustes → Ventas` está **Habilitar redondeo en la venta** (solo compañía Uruguay). Hace falta un producto tildado **Es producto de redondeo**. El botón agrega o ajusta esa línea.
+
+El redondeo automático de la moneda (método en la ficha de moneda) solo se aplica a **ventas**. Las facturas de proveedor no lo heredan.
 
 ---
 

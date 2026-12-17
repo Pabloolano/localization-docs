@@ -89,7 +89,7 @@ Si un gasto común (telefonía, GAV) lleva impuesto **Directo**, el 1376 lo toma
 
 ## Redondeo y tipo de cambio
 
-- **Redondeo en la venta:** flag en la compañía si aplica la política de redondeo comercial.
+- **Redondeo automático por moneda:** el método configurado en la moneda (p. ej. $ 0,10) se asigna solo a **facturas y NC de cliente**. Las compras no lo toman al crear ni al cambiar moneda; si alguien lo pone a mano en un borrador de proveedor, se respeta.
 - **TC en facturas de proveedor:** flag para mostrar el tipo de cambio en compras.
 - **Diferencia de cambio:** [módulo UY](diferencia-cambio.md); cuentas y diarios **por compañía**.
 

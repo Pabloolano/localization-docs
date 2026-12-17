@@ -33,6 +33,8 @@ Antes de conciliar en Odoo, exportá el listado del período.
 
     ![Exportar CFE recibidos a Excel](img/dgi-exportar-cfe-recibidos.jpg)
 
+DGI puede exportar el Excel **sin** o **con** la columna **Fecha valor**. El tipo puede figurar como **Tipo comprobante** o **Tipo CFE**. Odoo ubica las columnas por el encabezado; no hace falta recortar el archivo. Si falta una columna obligatoria, avisa y no concilia.
+
 El archivo se llama así (el RUT es el de **tu** empresa, no se publica acá):
 
 `ExportCFERecibidos-Ruc[RUT]_Periodo-[YYYY_M_D]-[YYYY_M_D].xls`
@@ -94,13 +96,17 @@ Colores: verde conciliado, amarillo discrepancia, rojo solo DGI o solo sistema.
 
 ![Resultados del cruce, filtros y Agrupar por](img/odoo-resultados.jpg)
 
-En el encabezado hay cinco indicadores (clic = filtra la lista):
+En el encabezado hay indicadores (clic = filtra la lista):
 
 - **Líneas** — total procesado
 - **Conciliados**
 - **Discrepancias**
 - **Solo DGI**
 - **Solo sistema**
+- **Conciliados en borrador** — el total coincide, pero la factura todavía no está publicada
+- **En bandeja** — DGI lo lista y el CFE ya está en Comprobantes recibidos, todavía sin factura ni pago
+
+Una diferencia de **un centavo** queda en **Discrepancia**. El cruce no cambia según haya o no redondeo en la factura.
 
 ![Indicadores en el encabezado](img/odoo-indicadores.jpg)
 
@@ -108,17 +114,22 @@ También: búsqueda por Resultado / Estado / Tipo, y agrupar por Resultado.
 
 ### Conciliados
 
-Cruzaron bien. Acción solo si el estado es **Borrador**: hay que confirmar la factura.
+Cruzaron bien. Si el estado es **Borrador**, hay que confirmar la factura. Mientras quede alguno conciliado en borrador, **Aprobar conciliación** no deja cerrar.
 
 ### Discrepancias
 
-Montos distintos. Centavos / redondeo / IVA / TC: habitual. Si la diferencia es de centavos, el botón **Aceptar centavos** en la línea la da por buena. Diferencia grande: revisar la factura vs el PDF del CFE (descuento no cargado, TC, etc.).
+Montos distintos. Centavos / redondeo / IVA / TC: habitual. Si la diferencia es de centavos (&lt; $ 0,50):
+
+- **Aceptar centavos** — deja la factura como está y marca conciliado.
+- **Ajustar al total DGI** — agrega o corrige una línea de ajuste **sin IVA** (producto marcado «Es producto de redondeo»; cuenta del método de redondeo de la factura si está, si no la cuenta de gasto del producto) para igualar el total DGI. Con confirmación; si la factura está publicada e impaga, pasa a borrador, ajusta y vuelve a publicar. No aplica si está paga, en pago (`in_payment`), parcial o el período está bloqueado.
+
+Diferencia grande: revisar la factura vs el PDF del CFE (descuento no cargado, TC, etc.).
 
 El cruce de identidad es por **número + proveedor**, no por monto en moneda local. En USD se compara el importe en la moneda del comprobante.
 
 ### Solo DGI
 
-DGI lo tiene; Odoo no (o el número no coincide). Acciones en la línea:
+DGI lo tiene; Odoo no tiene factura ni pago con esa identidad. Si el CFE ya bajó a la bandeja y no se aprobó, la línea sigue en **Solo DGI** y marca **En bandeja**. Acciones:
 
 - **Buscar** — candidatos por proveedor, monto y fecha (aunque el número sea otro).
 - **Crear factura** — proveedor en **borrador** con datos del CFE; completá cuenta/producto y confirmá.
@@ -187,7 +198,7 @@ Cuando el período está revisado:
 
     ![Volver al encabezado para aprobar](img/odoo-aprobar.jpg)
 
-2. **Aprobar conciliación**.
+2. **Aprobar conciliación**. Si hay conciliados en borrador, Odoo lo impide.
 3. Estado **Aprobado**: no se modifica. Si hace falta corregir, **nueva** conciliación del mismo período.
 
 Cada conciliación es independiente. Procesar dos veces el mismo XLS recalcula desde cero; las anteriores quedan para consulta.
@@ -202,7 +213,10 @@ Para aprobar: responsable contable o administrador. Usar la herramienta: quien t
 Independientes. La nueva no pisa la vieja.
 
 **¿Por qué sale una factura en borrador?**  
-Se descargó y no se confirmó. Si está en discrepancia o solo sistema en borrador, es prioridad confirmarla o corregirla.
+Se descargó y no se confirmó. Si está conciliada en borrador, confirmala antes de aprobar. Si está en discrepancia o solo sistema en borrador, es prioridad confirmarla o corregirla.
+
+**¿Solo DGI y En bandeja?**  
+El XML ya está en Comprobantes recibidos. Aprobá o vinculá esa línea; no hace falta volver a bajar el CFE.
 
 **¿Solo DGI y yo sé que está en Odoo?**  
 Suele ser otro número/serie. Usá **Buscar**.
