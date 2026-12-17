@@ -121,7 +121,7 @@ Cruzaron bien. Si el estado es **Borrador**, hay que confirmar la factura. Mient
 Montos distintos. Centavos / redondeo / IVA / TC: habitual. Si la diferencia es de centavos (&lt; $ 0,50):
 
 - **Aceptar centavos** — deja la factura como está y marca conciliado.
-- **Ajustar al total DGI** — agrega o corrige una línea de ajuste **sin IVA** (producto marcado «Es producto de redondeo»; cuenta del método de redondeo de la factura si está, si no la cuenta de gasto del producto) para igualar el total DGI. Con confirmación; si la factura está publicada e impaga, pasa a borrador, ajusta y vuelve a publicar. No aplica si está paga, en pago (`in_payment`), parcial o el período está bloqueado.
+- **Ajustar al total DGI** — con confirmación: pasa a borrador si hace falta, **quita el método de redondeo** de la factura (si no, Odoo vuelve a redondear a $ 0,10), y si aún falta igualar el total DGI agrega o corrige una línea **sin IVA** con el producto «Es producto de redondeo» (cuenta de gasto si suma, de ingreso si resta). Si al sacar el método ya coincide, no crea línea. No aplica si está paga, en pago (`in_payment`), parcial o el período está bloqueado.
 
 Diferencia grande: revisar la factura vs el PDF del CFE (descuento no cargado, TC, etc.).
 
